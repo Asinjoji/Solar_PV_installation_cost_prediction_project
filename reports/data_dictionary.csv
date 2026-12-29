@@ -1,0 +1,51 @@
+,dtype,missing,missing_%,unique
+Reporting Period,str,0,0.0,1
+Project Number,str,0,0.0,189544
+Legacy Project Number,str,134255,70.83,55012
+CESIR Number,str,187507,98.93,1978
+Street Address,str,177468,93.63,10730
+City,str,0,0.0,1393
+County,str,1,0.0,62
+State,str,0,0.0,2
+ZIP Code,int64,0,0.0,1635
+Incorporated Municipality,str,36,0.02,945
+Municipality Type,str,36,0.02,2
+Census Tract,float64,4704,2.48,4573
+NYS Disadvantaged Community Status,str,4704,2.48,2
+Climate and Economic Justice Screening Tool Status,str,4704,2.48,2
+Sector,str,0,0.0,2
+Program Type,str,0,0.0,3
+Solicitation,str,0,0.0,47
+Electric Utility,str,44,0.02,8
+Purchase Type,str,5489,2.9,3
+Date Application Received,str,0,0.0,5923
+Date Completed,str,2311,1.22,5113
+Project Status,str,0,0.0,2
+Contractor,str,5366,2.83,1098
+Minority or Women Owned Business Enterprise (MWBE),str,0,0.0,2
+Primary Inverter Manufacturer,str,4469,2.36,257
+Primary Inverter Model Number,str,13342,7.04,2080
+Total Inverter Quantity,float64,116,0.06,229
+Primary PV Module Manufacturer,str,4408,2.33,481
+PV Module Model Number,str,13339,7.04,3966
+Total PV Module Quantity,float64,123,0.06,2003
+Project Cost,float64,1097,0.58,92570
+Total NYSERDA Incentive,float64,92,0.05,21004
+Affordable Solar Residential Adder,float64,0,0.0,1656
+Affordable Multifamily Housing Incentive,float64,0,0.0,887
+Community Adder,float64,0,0.0,670
+Inclusive Community Solar Adder,float64,0,0.0,245
+Expanded Solar For All Adder,float64,0,0.0,20
+Statewide Solar For All Adder,float64,0,0.0,148
+Brownfield/Landfill Adder,float64,0,0.0,76
+Canopy Adder,float64,0,0.0,207
+Floating Solar Adder,float64,0,0.0,3
+Prevailing Wage Adder,float64,0,0.0,308
+Total Nameplate kW DC,float64,0,0.0,6735
+Expected KWh Annual Production,float64,65,0.03,28654
+Remote Net Metering,str,144577,76.28,2
+Community Distributed Generation,str,0,0.0,2
+Green Jobs Green New York Participant,str,0,0.0,2
+Latitude,float64,46,0.02,15183
+Longitude,float64,46,0.02,15178
+Georeference,str,46,0.02,15187

@@ -1,0 +1,9 @@
+column,lower_limit,upper_limit,iqr_outliers,iqr_%,z_score_outliers,skew
+project_cost,-12022.1,79267.66,11537,6.2,1128,16.52
+total_nameplate_kw_dc,-2.66,18.3,12295,6.61,1000,16.28
+expected_kwh_annual_production,-2768.0,19496.0,11747,6.31,987,16.77
+total_inverter_quantity,-27.5,48.5,3280,1.8,574,128.63
+total_pv_module_quantity,-8.0,56.0,11258,6.18,950,16.89
+cost_per_w,0.55,8.05,8267,4.44,502,181.26
+days_to_complete,-122.5,353.5,11846,6.37,3368,4.31
+specific_yield,708.34,1453.25,4388,2.36,1652,-1.06

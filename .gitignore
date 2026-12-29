@@ -1,0 +1,13 @@
+
+.ipynb_checkpoints/
+__pycache__/
+venv/
+.venv/
+.env
+~$*
+data/your_big_file.csv
+
+Solar_Electric_Programs_Reported_by_NYSERDA*
+data/processed/solar_clean.csv
+models/*.joblib
+Solar-PV-Cost-prediction/

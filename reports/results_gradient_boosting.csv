@@ -1,0 +1,2 @@
+model,r2_log,mae_dollars,rmse_dollars,median_pct_error,train_seconds,n_train,n_test
+Gradient Boosting,0.9281,14820.5468,161854.7276,8.9692,5.5,148324,37081
