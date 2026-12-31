@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if not_found_error %}
+<div class="alert alert-warn" role="alert">
+  The requested page was not found. Use the navigation sidebar to open Dashboard, Cost Prediction, Data Analytics, or Prediction History.
+</div>
+{% endif %}
+
+<section class="about-banner">
+  <div class="about-banner-copy">
+    <h2>Solar PV Installation Cost Prediction</h2>
+    <p class="prose">
+      A machine learning web application trained on historical New York State solar installations reported by NYSERDA (2000–2026). It predicts total pre-incentive project cost in USD using only information available prior to project completion.
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+      <a class="btn btn-primary" href="{{ url_for('predict_page') }}">Launch Estimator</a>
+      <a class="btn btn-secondary" href="{{ url_for('analytics_page') }}">View Analytics</a>
+    </div>
+  </div>
+  <img src="{{ url_for('static', filename='images/solar-array.jpg') }}" alt="Solar PV panel array in New York daylight" />
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Machine Learning Pipeline</h2>
+      <p class="card-subtitle">End-to-end workflow from the original project notebooks</p>
+    </div>
+  </div>
+  <div class="pipeline-steps">
+    <div class="pipeline-step">
+      <strong>Data Cleaning</strong>
+      <p>{{ "{:,}".format(summary.raw_rows_initial) }} raw NYSERDA records filtered to completed projects with valid cost &amp; capacity and realistic $/W ($0.50–$15/W), leaving {{ "{:,}".format(summary.total_projects) }} rows.</p>
+    </div>
+    <div class="pipeline-step">
+      <strong>Feature Engineering</strong>
+      <p>Applied <span class="mono">log1p</span> to system kW and project cost to reduce skew (16.6 → 2.46). Excluded post-completion fields (<span class="mono">install_year</span>, <span class="mono">days_to_complete</span>) to prevent leakage.</p>
+    </div>
+    <div class="pipeline-step">
+      <strong>Preprocessing</strong>
+      <p>Median imputation + <span class="mono">StandardScaler</span> for 4 numeric columns; constant <span class="mono">MISSING</span> fill + <span class="mono">OneHotEncoder</span> (<span class="mono">max_categories=30</span>) for 9 uppercase text columns → 142 features.</p>
+    </div>
+    <div class="pipeline-step">
+      <strong>Model Training</strong>
+      <p>Trained a <span class="mono">RandomForestRegressor</span> pipeline (<span class="mono">n_estimators=100</span>, <span class="mono">min_samples_leaf=2</span>, <span class="mono">max_samples=0.3</span>), achieving CV MAE of ${{ "{:,.0f}".format(rf_metrics.cv_mae) }} and test median error of {{ "%.2f"|format(rf_metrics.test_med_pct) }}%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Dataset Summary</h2>
+        <p class="card-subtitle">NYSERDA Solar Electric Programs Reported: Beginning 2000</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>
+        Source data originates from <span class="mono">data.ny.gov</span> and covers completed residential and non-residential photovoltaic installations across {{ summary.counties_count }} New York counties from {{ summary.year_min }} through {{ summary.year_max }}.
+      </p>
+      <p>
+        Because vendor names vary across filings, the cleaning notebook normalizes major contractor, inverter, and PV module manufacturer aliases via regex before encoding. The Flask predictor reuses the exact same rules prior to calling the saved scikit-learn pipeline.
+      </p>
+      <p>
+        <strong>Target variable:</strong> <span class="mono">log_cost = log1p(project_cost)</span>, transformed back to USD with <span class="mono">expm1()</span>.
+      </p>
+      <p>
+        <strong>Scope limitation:</strong> Estimates reflect historical NY State projects and are not adjusted for future tax credits, NYSERDA incentives, or markets outside New York.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Top Feature Importances</h2>
+        <p class="card-subtitle">Random Forest split-importance share grouped by original input</p>
+      </div>
+    </div>
+    <div class="compact-list">
+      {% for f in feature_importance[:7] %}
+      <div>
+        <div style="display:flex; justify-content:space-between; font-size:0.84rem;">
+          <span style="font-weight:600; color:var(--ink);">{{ f.label }}</span>
+          <span class="num" style="color:var(--ink-secondary);">{{ "%.2f"|format(f.importance_pct) }}%</span>
+        </div>
+        <div class="bar-meter"><span style="width:{{ [f.importance_pct, 100]|min }}%"></span></div>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Random Forest Performance Summary</h2>
+      <p class="card-subtitle">Evaluation on 3-fold cross-validation, held-out random split ({{ "{:,}".format(summary.test_rows) }} projects), and forward time split (2024+)</p>
+    </div>
+    <span class="badge badge-blue">Primary Model</span>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Evaluation Split</th>
+          <th class="num-col">R² (log cost)</th>
+          <th class="num-col">MAE ($)</th>
+          <th class="num-col">RMSE ($)</th>
+          <th class="num-col">Median % Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>3-Fold Cross-Validation</strong></td>
+          <td class="num-col">{{ "%.3f"|format(rf_metrics.cv_r2) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(rf_metrics.cv_mae) }}</td>
+          <td class="num-col">—</td>
+          <td class="num-col">{{ "%.2f"|format(rf_metrics.cv_med_pct) }}%</td>
+        </tr>
+        <tr class="primary-row">
+          <td><strong>Held-Out Test Split</strong></td>
+          <td class="num-col">{{ "%.3f"|format(rf_metrics.test_r2) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(rf_metrics.test_mae) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(rf_metrics.test_rmse) }}</td>
+          <td class="num-col">{{ "%.2f"|format(rf_metrics.test_med_pct) }}%</td>
+        </tr>
+        <tr>
+          <td><strong>Time-Based Split (2024+)</strong></td>
+          <td class="num-col">{{ "%.3f"|format(rf_metrics.time_r2) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(rf_metrics.time_mae) }}</td>
+          <td class="num-col">—</td>
+          <td class="num-col">{{ "%.2f"|format(rf_metrics.time_med_pct) }}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

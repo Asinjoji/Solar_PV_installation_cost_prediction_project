@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set gauge_cpw = latest_prediction.cost_per_watt if latest_prediction else summary.median_cost_per_watt %}
+{% set gauge_tier = 'low' if gauge_cpw < 3.5 else ('high' if gauge_cpw > 5.5 else 'typical') %}
+<!-- Top Row: Benchmark Gauge + Yearly Trend (mirrors reference top row) -->
+<section class="grid-hero">
+  <article class="card benchmark-card" id="benchmarkCard" data-tier="{{ gauge_tier }}">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Cost per Watt Benchmark</h2>
+        <p class="card-subtitle">
+          {% if latest_prediction %}
+            Latest estimate vs. NYSERDA historical range
+          {% else %}
+            NYSERDA median installed price ($/W DC)
+          {% endif %}
+        </p>
+      </div>
+      <span class="badge {{ 'badge-teal' if latest_prediction else 'badge-blue' }}" id="gaugeBadge">
+        {{ 'Latest Estimate' if latest_prediction else 'Dataset Median' }}
+      </span>
+    </div>
+
+    <div class="gauge-layout">
+      <div class="gauge-box">
+        <div class="gauge-canvas-wrap">
+          <canvas id="costGaugeChart"
+            data-value="{{ '%.2f'|format(latest_prediction.cost_per_watt) if latest_prediction else '%.2f'|format(summary.median_cost_per_watt) }}"
+            data-prev-value="{{ '%.2f'|format(previous_prediction.cost_per_watt) if previous_prediction else '' }}"
+            data-prev-cost="{{ '%.0f'|format(previous_prediction.predicted_cost) if previous_prediction else '' }}"
+            data-county="{{ latest_prediction.county.upper() if latest_prediction else 'SUFFOLK' }}"
+            data-utility="{{ latest_prediction.electric_utility.upper() if latest_prediction else 'LONG ISLAND POWER AUTHORITY' }}"
+            data-sector="{{ latest_prediction.sector.upper() if latest_prediction else 'RESIDENTIAL' }}"
+            data-year="{{ latest_prediction.application_year if latest_prediction else 2025 }}"></canvas>
+        </div>
+        <div class="gauge-readout">
+          <div class="gauge-number" id="gaugeNumber">
+            ${{ '%.2f'|format(latest_prediction.cost_per_watt) if latest_prediction else '%.2f'|format(summary.median_cost_per_watt) }}/W
+          </div>
+          <div class="gauge-caption" id="gaugeCaption">
+            {{ latest_prediction.sector ~ ' · ' ~ latest_prediction.kw_dc ~ ' kW' if latest_prediction else 'Median of ' ~ "{:,}".format(summary.total_projects) ~ ' projects' }}
+          </div>
+        </div>
+        <div class="gauge-legend">
+          <span><i class="legend-dot" style="background:#e2c799"></i>Low</span>
+          <span><i class="legend-dot" style="background:#c86432"></i>Typical</span>
+          <span><i class="legend-dot" style="background:#7c3a1e"></i>High</span>
+          <span class="ghost-legend {{ '' if previous_prediction else 'hidden' }}" id="ghostLegend">
+            <i class="legend-dot ghost-dot"></i>Prev: <strong id="ghostLegendVal">${{ '%.2f'|format(previous_prediction.cost_per_watt) if previous_prediction else '0.00' }}/W</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="well-stack">
+        <div class="metric-well">
+          <span class="well-icon teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </span>
+          <div>
+            <div class="well-label" id="gaugeCostLabel">{{ 'Estimated Cost' if latest_prediction else 'Median Project Cost' }}</div>
+            <div class="well-value teal" id="gaugeCostValue">
+              ${{ "{:,.0f}".format(latest_prediction.predicted_cost) if latest_prediction else "{:,.0f}".format(summary.median_cost) }}
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-well">
+          <span class="well-icon blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="well-label" id="gaugeKwLabel">{{ 'Estimated System Size' if latest_prediction else 'Total Installed Capacity' }}</div>
+            <div class="well-value brand" id="gaugeKwValue">
+              {% if latest_prediction %}
+                {{ "{:,.2f}".format(latest_prediction.kw_dc) }} kW
+              {% else %}
+                {{ "{:,.1f}".format(summary.total_capacity_mw) }} MW
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Quick System-Size Slider -->
+    <div class="quick-slider-bar">
+      <div class="quick-slider-head">
+        <span class="quick-slider-title">
+          Quick Size Estimate
+          <strong class="num" id="quickSliderReadout">
+            {{ "%.1f"|format(latest_prediction.kw_dc) if latest_prediction else "8.0" }} kW
+          </strong>
+          <span class="slider-status" id="quickSliderStatus"></span>
+        </span>
+        <div class="segmented segmented-sm" role="group" aria-label="Slider sector toggle">
+          <button type="button" class="seg-btn active" data-slider-sector="RESIDENTIAL">Res (1–25)</button>
+          <button type="button" class="seg-btn" data-slider-sector="NON-RESIDENTIAL">Com (25–1000)</button>
+        </div>
+      </div>
+      <input
+        type="range"
+        id="quickSizeSlider"
+        class="size-slider"
+        min="1"
+        max="25"
+        step="0.5"
+        value="{{ latest_prediction.kw_dc if (latest_prediction and latest_prediction.kw_dc <= 25 and latest_prediction.kw_dc >= 1) else 8 }}"
+        aria-label="Quick system capacity slider in kW DC"
+      />
+      <div class="slider-ticks">
+        <span id="sliderMinTick">1 kW</span>
+        <span id="sliderMidTick">13 kW</span>
+        <span id="sliderMaxTick">25 kW</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Cost Trend by Year</h2>
+        <p class="card-subtitle" id="yearlyTrendSubtitle">Annual installed cost trajectory across New York ({{ summary.year_min }}–{{ summary.year_max }})</p>
+      </div>
+      <div class="segmented" role="group" aria-label="Yearly metric toggle">
+        <button class="seg-btn active" type="button" data-yearly-mode="median_cpw">$/W Median</button>
+        <button class="seg-btn" type="button" data-yearly-mode="avg_cost">Avg Cost</button>
+        <button class="seg-btn" type="button" data-yearly-mode="projects">Volume</button>
+      </div>
+    </div>
+    <div class="chart-wrap short">
+      <canvas id="yearlyTrendChart"
+        data-latest-year="{{ latest_prediction.application_year if latest_prediction else '' }}"
+        data-latest-cpw="{{ '%.2f'|format(latest_prediction.cost_per_watt) if latest_prediction else '' }}"
+        data-latest-cost="{{ '%.0f'|format(latest_prediction.predicted_cost) if latest_prediction else '' }}"></canvas>
+    </div>
+  </article>
+</section>
+
+<!-- 4-Card KPI Strip (real NYSERDA cleaned dataset metrics) -->
+<section class="grid-kpis" aria-label="Key dataset metrics">
+  <div class="kpi-card">
+    <span class="kpi-icon blue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="14" rx="2"/>
+        <path d="M3 10h18M9 4v14M15 4v14"/>
+      </svg>
+    </span>
+    <div class="kpi-meta">
+      <div class="kpi-label">Total Projects Analysed</div>
+      <div class="kpi-value" id="kpiProjects">{{ "{:,}".format(summary.total_projects) }}</div>
+      <div class="kpi-note" id="kpiProjectsNote">{{ summary.counties_count }} NY counties</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <span class="kpi-icon teal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+      </svg>
+    </span>
+    <div class="kpi-meta">
+      <div class="kpi-label">Average Installation Cost</div>
+      <div class="kpi-value" id="kpiAvgCost">${{ "{:,.0f}".format(summary.avg_cost) }}</div>
+      <div class="kpi-note" id="kpiAvgCostNote">Median ${{ "{:,.0f}".format(summary.median_cost) }}</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <span class="kpi-icon amber" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </span>
+    <div class="kpi-meta">
+      <div class="kpi-label">Average System Capacity</div>
+      <div class="kpi-value" id="kpiAvgKw">{{ "{:,.2f}".format(summary.avg_capacity_kw) }} kW</div>
+      <div class="kpi-note" id="kpiAvgKwNote">Median {{ "{:,.1f}".format(summary.median_capacity_kw) }} kW DC</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <span class="kpi-icon coral" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 17l6-6 4 4 8-8"/>
+        <path d="M14 7h7v7"/>
+      </svg>
+    </span>
+    <div class="kpi-meta">
+      <div class="kpi-label">Average Cost per Watt</div>
+      <div class="kpi-value" id="kpiAvgCpw">${{ "%.2f"|format(summary.avg_cost_per_watt) }}/W</div>
+      <div class="kpi-note" id="kpiAvgCpwNote">Median ${{ "%.2f"|format(summary.median_cost_per_watt) }}/W DC</div>
+    </div>
+  </div>
+</section>
+
+<!-- Middle Row: Dataset Snapshot w/ realistic solar array photo + Top Counties -->
+<section class="grid-asymmetric">
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Dataset &amp; Model Overview</h2>
+        <p class="card-subtitle">Cleaned NYSERDA Solar Electric Programs record summary</p>
+      </div>
+      <a class="btn btn-secondary" href="{{ url_for('analytics_page') }}">Explore Analytics</a>
+    </div>
+
+    <div class="snapshot-grid">
+      <div class="snapshot-wells">
+        <div class="mini-well">
+          <div class="mini-well-label">Market Value</div>
+          <div class="mini-well-val">${{ summary.total_market_value_b }}B</div>
+        </div>
+        <div class="mini-well">
+          <div class="mini-well-label">Avg Annual Output</div>
+          <div class="mini-well-val">{{ "{:,.0f}".format(summary.avg_annual_kwh) }} kWh</div>
+        </div>
+        <div class="mini-well">
+          <div class="mini-well-label">Avg Completion</div>
+          <div class="mini-well-val">{{ summary.avg_days_to_complete }} days</div>
+        </div>
+        <div class="mini-well">
+          <div class="mini-well-label">Model Inputs</div>
+          <div class="mini-well-val">{{ summary.n_features_raw }} → {{ summary.n_features_encoded }}</div>
+        </div>
+        <div class="mini-well span-2">
+          <div class="mini-well-label">
+            {% if latest_prediction %}
+              Last Prediction ({{ latest_prediction.created_at }})
+            {% else %}
+              Selected Model · Random Forest
+            {% endif %}
+          </div>
+          <div class="mini-well-val">
+            {% if latest_prediction %}
+              ${{ "{:,.0f}".format(latest_prediction.predicted_cost) }}
+            {% else %}
+              R² 0.927
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-panel">
+        <img src="{{ url_for('static', filename='images/solar-array.jpg') }}" alt="Ground-mounted solar PV array in daylight" />
+        <div class="photo-caption">
+          <strong>New York Solar PV</strong>
+          <span>{{ "{:,.0f}".format(summary.total_capacity_mw) }} MW DC</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Leading Counties</h2>
+        <p class="card-subtitle">Click a county to filter KPIs &amp; trend chart</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="reset-pill hidden" id="resetCountyBtn">Reset to All NY</button>
+        <a class="btn btn-ghost" href="{{ url_for('analytics_page') }}#counties">View all</a>
+      </div>
+    </div>
+    <div class="compact-list" id="leadingCountiesList">
+      {% for c in top_counties %}
+      <button type="button" class="compact-item county-filter-btn" data-county="{{ c.county.upper() }}" aria-pressed="false">
+        <div class="compact-item-main">
+          <div class="compact-item-title">{{ c.county }}</div>
+          <div class="compact-item-sub">{{ "{:,}".format(c.projects) }} projects · {{ "{:,.1f}".format(c.total_mw) }} MW</div>
+        </div>
+        <div class="compact-item-stats">
+          <strong>${{ "%.2f"|format(c.median_cpw) }}/W</strong>
+          <span>Med ${{ "{:,.0f}".format(c.median_cost) }}</span>
+        </div>
+      </button>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<!-- Visual Analytics Grid -->
+<section class="grid-2">
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Installation Cost Distribution</h2>
+        <p class="card-subtitle">Number of completed projects across total cost brackets</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="costDistChart"></canvas>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Installation Cost vs. System Capacity</h2>
+        <p class="card-subtitle">Stratified sample of 560 projects (logarithmic axes)</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="scatterChart"></canvas>
+    </div>
+  </article>
+</section>
+
+<section class="grid-2">
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Cost Comparison by Sector</h2>
+        <p class="card-subtitle">Residential vs. Non-Residential median project cost and $/W</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="sectorChart"></canvas>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Key Drivers of Predicted Cost</h2>
+        <p class="card-subtitle">Aggregated Random Forest feature importance (13 original inputs)</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="importanceChart"></canvas>
+    </div>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

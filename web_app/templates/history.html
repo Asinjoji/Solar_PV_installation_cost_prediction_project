@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Saved Prediction History</h2>
+      <p class="card-subtitle">Estimates stored locally in SQLite across sessions (<span id="historyTotal">{{ records|length }}</span> records)</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn btn-secondary" href="{{ url_for('api_export_history') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export CSV
+      </a>
+      {% if records %}
+      <button type="button" class="btn btn-danger-ghost" id="clearHistoryBtn">Clear All</button>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if records %}
+  <div class="table-toolbar">
+    <input type="search" id="historySearch" class="search-input" placeholder="Filter by county, utility, sector, year..." aria-label="Filter prediction history" />
+    <span class="badge badge-slate" id="visibleCount">{{ records|length }} shown</span>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table" id="historyTable">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Location &amp; Utility</th>
+          <th>Sector / Type</th>
+          <th class="num-col">Year</th>
+          <th class="num-col">Capacity (kW)</th>
+          <th class="num-col">Predicted Cost</th>
+          <th class="num-col">$/W</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="historyBody">
+        {% for r in records %}
+        <tr data-id="{{ r.id }}"
+            data-search="{{ (r.created_at ~ ' ' ~ r.county ~ ' ' ~ r.electric_utility ~ ' ' ~ r.sector ~ ' ' ~ r.purchase_type ~ ' ' ~ r.application_year ~ ' ' ~ r.contractor)|lower }}">
+          <td style="white-space:nowrap; color:var(--ink-secondary);">{{ r.created_at }}</td>
+          <td>
+            <strong>{{ r.county }}</strong>
+            <div style="font-size:0.75rem; color:var(--ink-muted);">{{ r.electric_utility }}</div>
+          </td>
+          <td>
+            <span class="badge {{ 'badge-blue' if r.sector == 'Residential' else 'badge-amber' }}">{{ r.sector }}</span>
+            <div style="font-size:0.75rem; color:var(--ink-muted); margin-top:3px;">{{ r.purchase_type }}</div>
+          </td>
+          <td class="num-col">{{ r.application_year }}</td>
+          <td class="num-col">{{ "{:,.2f}".format(r.kw_dc) }}</td>
+          <td class="num-col"><strong>${{ "{:,.0f}".format(r.predicted_cost) }}</strong></td>
+          <td class="num-col"><span class="badge badge-teal">${{ "%.2f"|format(r.cost_per_watt) }}/W</span></td>
+          <td class="num-col">
+            <button type="button" class="btn btn-danger-ghost delete-row-btn" data-id="{{ r.id }}" aria-label="Delete prediction #{{ r.id }}">Delete</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+    </svg>
+    <h3>No predictions saved yet</h3>
+    <p>Run your first solar PV installation cost estimate to build a searchable log of predictions.</p>
+    <a class="btn btn-primary" href="{{ url_for('predict_page') }}">Go to Cost Prediction</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}
