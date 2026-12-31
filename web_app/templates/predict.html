@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="predict-layout">
+  <!-- Form Card -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Estimate Solar PV Installation Cost</h2>
+        <p class="card-subtitle">Enter system specifications matching the 13 input features used by the trained Random Forest pipeline.</p>
+      </div>
+      <span class="badge badge-blue">USD Output</span>
+    </div>
+
+    <form id="predictForm" novalidate>
+      <div class="form-section-title">System Specifications</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="kw_dc">System Capacity (kW DC)<span class="req">*</span></label>
+          <input type="number" id="kw_dc" name="kw_dc" step="0.01" min="0.1" max="25000" value="8.0" placeholder="e.g. 8.0" required />
+          <span class="field-hint">Training range: {{ ranges.kw_dc.min }}–{{ "{:,.0f}".format(ranges.kw_dc.max) }} kW DC (median {{ ranges.kw_dc.median }} kW)</span>
+        </div>
+
+        <div class="field">
+          <label for="application_year">Application Year<span class="req">*</span></label>
+          <input type="number" id="application_year" name="application_year" step="1" min="1995" max="2035" value="2026" required />
+          <span class="field-hint">Historical NYSERDA years: {{ ranges.application_year.min }}–{{ ranges.application_year.max }}</span>
+        </div>
+
+        <div class="field">
+          <label for="total_pv_module_quantity">PV Module Quantity<span class="opt">(optional)</span></label>
+          <input type="number" id="total_pv_module_quantity" name="total_pv_module_quantity" step="1" min="0" max="60000" placeholder="Leave blank for median (23)" />
+          <span class="field-hint">Number of solar panels in the array</span>
+        </div>
+
+        <div class="field">
+          <label for="total_inverter_quantity">Inverter Quantity<span class="opt">(optional)</span></label>
+          <input type="number" id="total_inverter_quantity" name="total_inverter_quantity" step="1" min="0" max="15000" placeholder="Leave blank for median (2)" />
+          <span class="field-hint">String or microinverter unit count</span>
+        </div>
+      </div>
+
+      <div class="form-section-title">Location &amp; Utility</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="county">New York County<span class="req">*</span></label>
+          <select id="county" name="county" required>
+            {% for c in options.county %}
+            <option value="{{ c }}" {% if c == 'SUFFOLK' %}selected{% endif %}>{{ c.title() }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="electric_utility">Electric Utility<span class="req">*</span></label>
+          <select id="electric_utility" name="electric_utility" required>
+            {% for u in options.electric_utility %}
+            <option value="{{ u }}" {% if u == 'LONG ISLAND POWER AUTHORITY' %}selected{% endif %}>{{ u.title() }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-title">Project Details</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="sector">Sector<span class="req">*</span></label>
+          <select id="sector" name="sector" required>
+            {% for s in options.sector %}
+            <option value="{{ s }}" {% if s == 'RESIDENTIAL' %}selected{% endif %}>{{ s.title() }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="purchase_type">Purchase Type</label>
+          <select id="purchase_type" name="purchase_type">
+            <option value="PURCHASE" selected>Purchase</option>
+            <option value="LEASE">Lease</option>
+            <option value="POWER PURCHASE AGREEMENT">Power Purchase Agreement</option>
+            <option value="UNKNOWN">Not Specified</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="program_type">Program Type</label>
+          <select id="program_type" name="program_type">
+            {% for p in options.program_type %}
+            <option value="{{ p }}" {% if p == 'RESIDENTIAL/SMALL COMMERCIAL' %}selected{% endif %}>{{ p.title() }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="community_distributed_generation">Community Distributed Generation</label>
+          <select id="community_distributed_generation" name="community_distributed_generation">
+            <option value="NO" selected>No</option>
+            <option value="YES">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-title">Equipment &amp; Installer <span class="opt">(optional — improves accuracy)</span></div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="contractor">Contractor</label>
+          <input type="text" id="contractor" name="contractor" list="contractorList" placeholder="Search or leave blank" autocomplete="off" />
+          <datalist id="contractorList">
+            {% for item in options.contractor_top %}
+            <option value="{{ item.title() }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label for="primary_inverter_manufacturer">Inverter Manufacturer</label>
+          <input type="text" id="primary_inverter_manufacturer" name="primary_inverter_manufacturer" list="inverterList" placeholder="e.g. Enphase Energy, SolarEdge" autocomplete="off" />
+          <datalist id="inverterList">
+            {% for item in options.primary_inverter_manufacturer_top %}
+            <option value="{{ item.title() }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+
+        <div class="field span-2">
+          <label for="primary_pv_module_manufacturer">PV Module Manufacturer</label>
+          <input type="text" id="primary_pv_module_manufacturer" name="primary_pv_module_manufacturer" list="moduleList" placeholder="e.g. Hanwha Q Cells, REC, Canadian Solar" autocomplete="off" />
+          <datalist id="moduleList">
+            {% for item in options.primary_pv_module_manufacturer_top %}
+            <option value="{{ item.title() }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+      </div>
+
+      <div id="formError" class="alert alert-error hidden" role="alert"></div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+          <span id="submitBtnText">Predict Installation Cost</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-lg" id="resetBtn">Reset Defaults</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Result Sidebar -->
+  <aside class="result-sticky">
+    <section class="card" id="resultCard" aria-live="polite">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Prediction Result</h2>
+          <p class="card-subtitle">Generated live by the trained Random Forest pipeline</p>
+        </div>
+        <span class="badge badge-teal hidden" id="resultBadge">Saved</span>
+      </div>
+
+      <div id="resultEmpty" class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2"/>
+          <path d="M8 6h8M8 10h8M8 14h4"/>
+        </svg>
+        <h3>Ready to estimate</h3>
+        <p>Submit the form to calculate the total installation cost in USD and cost per watt from the NYSERDA model.</p>
+      </div>
+
+      <div id="resultContent" class="hidden">
+        <div class="result-primary-box">
+          <div class="result-label">Predicted Installation Cost</div>
+          <div class="result-amount" id="resCost">$0</div>
+          <div class="result-range" id="resRange">Typical ±8.68% error band: $0 – $0</div>
+        </div>
+
+        <div class="result-stats">
+          <div class="result-stat">
+            <span>Cost per Watt DC</span>
+            <strong id="resCpw">$0.00/W</strong>
+          </div>
+          <div class="result-stat">
+            <span>System Capacity</span>
+            <strong id="resKw" style="color:var(--brand)">0 kW</strong>
+          </div>
+        </div>
+
+        <div id="resWarnings"></div>
+
+        <div class="form-actions" style="margin-top:16px">
+          <button type="button" class="btn btn-secondary" id="newPredBtn">Make Another Prediction</button>
+          <a class="btn btn-ghost" href="{{ url_for('history_page') }}">View History</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="result-photo">
+      <img src="{{ url_for('static', filename='images/solar-array.jpg') }}" alt="Monocrystalline solar PV panel array in daylight" />
+      <div class="result-photo-body">
+        Estimates reflect historical completed New York projects reported by NYSERDA (2000–2026). Pre-completion features only — no post-install dates are required.
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

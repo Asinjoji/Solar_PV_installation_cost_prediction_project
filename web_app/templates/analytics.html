@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Summary strip -->
+<section class="grid-kpis" aria-label="Analytics overview">
+  <div class="kpi-card">
+    <span class="kpi-icon blue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      </svg>
+    </span>
+    <div class="kpi-meta">
+      <div class="kpi-label">Cleaned Records</div>
+      <div class="kpi-value">{{ "{:,}".format(summary.total_projects) }}</div>
+      <div class="kpi-note">From {{ "{:,}".format(summary.raw_rows_initial) }} raw rows</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <span class="kpi-icon teal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+    </span>
+    <div class="kpi-meta">
+      <div class="kpi-label">Cumulative Capacity</div>
+      <div class="kpi-value">{{ "{:,.1f}".format(summary.total_capacity_mw) }} MW</div>
+      <div class="kpi-note">Total market value ${{ summary.total_market_value_b }}B</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <span class="kpi-icon amber" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 2"/>
+      </svg>
+    </span>
+    <div class="kpi-meta">
+      <div class="kpi-label">Avg Completion Time</div>
+      <div class="kpi-value">{{ summary.avg_days_to_complete }} d</div>
+      <div class="kpi-note">Application to completion</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <span class="kpi-icon coral" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+    </span>
+    <div class="kpi-meta">
+      <div class="kpi-label">Counties Covered</div>
+      <div class="kpi-value">{{ summary.counties_count }}</div>
+      <div class="kpi-note">Across {{ utilities|length }} electric utilities</div>
+    </div>
+  </div>
+</section>
+
+<!-- Yearly Trends + Economies of Scale -->
+<section class="grid-2">
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Yearly Installation Volume &amp; Price</h2>
+        <p class="card-subtitle">Projects completed per year vs. median installed cost per watt</p>
+      </div>
+    </div>
+    <div class="chart-wrap tall">
+      <canvas id="analyticsYearlyChart"></canvas>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Economies of Scale ($/W by Size Band)</h2>
+        <p class="card-subtitle">Median installed cost per watt drops as system capacity grows</p>
+      </div>
+    </div>
+    <div class="chart-wrap tall">
+      <canvas id="sizeCurveChart"></canvas>
+    </div>
+  </article>
+</section>
+
+<!-- Cost Distribution + Feature Correlations -->
+<section class="grid-2">
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Project Cost Distribution</h2>
+        <p class="card-subtitle">Frequency of completed projects across USD cost tiers</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="analyticsCostDistChart"></canvas>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Feature Relationships with Cost</h2>
+        <p class="card-subtitle">Spearman rank correlation with total project cost</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="correlationChart"></canvas>
+    </div>
+  </article>
+</section>
+
+<!-- Sector & Purchase Type -->
+<section class="grid-2">
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Sector Breakdown</h2>
+        <p class="card-subtitle">Comparison of Residential and Non-Residential installations</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Sector</th>
+            <th class="num-col">Projects</th>
+            <th class="num-col">Avg kW</th>
+            <th class="num-col">Median Cost</th>
+            <th class="num-col">Median $/W</th>
+            <th class="num-col">Total MW</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in sectors %}
+          <tr>
+            <td><strong>{{ s.sector }}</strong></td>
+            <td class="num-col">{{ "{:,}".format(s.projects) }}</td>
+            <td class="num-col">{{ "{:,.1f}".format(s.avg_kw) }}</td>
+            <td class="num-col">${{ "{:,.0f}".format(s.median_cost) }}</td>
+            <td class="num-col">${{ "%.2f"|format(s.median_cpw) }}</td>
+            <td class="num-col">{{ "{:,.1f}".format(s.total_mw) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Purchase Type Comparison</h2>
+        <p class="card-subtitle">Median cost and unit pricing by financing arrangement</p>
+      </div>
+    </div>
+    <div class="chart-wrap short">
+      <canvas id="purchaseTypeChart"></canvas>
+    </div>
+  </article>
+</section>
+
+<!-- County Analysis -->
+<section class="card" id="counties">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Top 15 New York Counties</h2>
+      <p class="card-subtitle">Installation volume, capacity, median cost, and unit pricing</p>
+    </div>
+  </div>
+  <div class="chart-wrap tall" style="margin-bottom: 18px;">
+    <canvas id="countyChart"></canvas>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>County</th>
+          <th class="num-col">Projects</th>
+          <th class="num-col">Total Capacity (MW)</th>
+          <th class="num-col">Median Cost</th>
+          <th class="num-col">Average Cost</th>
+          <th class="num-col">Median $/W</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in top_counties %}
+        <tr>
+          <td><strong>{{ c.county }}</strong></td>
+          <td class="num-col">{{ "{:,}".format(c.projects) }}</td>
+          <td class="num-col">{{ "{:,.1f}".format(c.total_mw) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(c.median_cost) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(c.avg_cost) }}</td>
+          <td class="num-col"><span class="badge badge-teal">${{ "%.2f"|format(c.median_cpw) }}/W</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Random Forest Evaluation -->
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Random Forest Model Performance</h2>
+      <p class="card-subtitle">Evaluation across 3-fold cross-validation, held-out test split ({{ "{:,}".format(summary.test_rows) }} rows), and forward time split (2024+)</p>
+    </div>
+    <span class="badge badge-blue">Active Model</span>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Evaluation Split</th>
+          <th class="num-col">R² (log cost)</th>
+          <th class="num-col">MAE ($)</th>
+          <th class="num-col">RMSE ($)</th>
+          <th class="num-col">Median % Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>3-Fold Cross-Validation</strong></td>
+          <td class="num-col">{{ "%.3f"|format(rf_metrics.cv_r2) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(rf_metrics.cv_mae) }}</td>
+          <td class="num-col">—</td>
+          <td class="num-col">{{ "%.2f"|format(rf_metrics.cv_med_pct) }}%</td>
+        </tr>
+        <tr class="primary-row">
+          <td><strong>Held-Out Test Set ({{ "{:,}".format(summary.test_rows) }} rows)</strong></td>
+          <td class="num-col">{{ "%.3f"|format(rf_metrics.test_r2) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(rf_metrics.test_mae) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(rf_metrics.test_rmse) }}</td>
+          <td class="num-col">{{ "%.2f"|format(rf_metrics.test_med_pct) }}%</td>
+        </tr>
+        <tr>
+          <td><strong>Time-Based Test (2024+ projects)</strong></td>
+          <td class="num-col">{{ "%.3f"|format(rf_metrics.time_r2) }}</td>
+          <td class="num-col">${{ "{:,.0f}".format(rf_metrics.time_mae) }}</td>
+          <td class="num-col">—</td>
+          <td class="num-col">{{ "%.2f"|format(rf_metrics.time_med_pct) }}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

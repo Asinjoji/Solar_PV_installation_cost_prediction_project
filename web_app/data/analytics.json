@@ -1,0 +1,4753 @@
+{
+  "summary": {
+    "total_projects": 185405,
+    "year_min": 2000,
+    "year_max": 2026,
+    "counties_count": 62,
+    "total_capacity_mw": 6570.9,
+    "total_market_value_b": 14.85,
+    "avg_cost": 80097.52,
+    "median_cost": 31800.0,
+    "avg_capacity_kw": 35.44,
+    "median_capacity_kw": 7.4,
+    "avg_cost_per_watt": 4.45,
+    "median_cost_per_watt": 4.16,
+    "avg_annual_kwh": 42717.0,
+    "avg_days_to_complete": 142.4,
+    "raw_rows_initial": 189544,
+    "train_rows": 148324,
+    "test_rows": 37081,
+    "n_features_raw": 13,
+    "n_features_encoded": 142
+  },
+  "cost_dist": {
+    "labels": [
+      "<$15k",
+      "$15\u201325k",
+      "$25\u201335k",
+      "$35\u201350k",
+      "$50\u201375k",
+      "$75\u2013100k",
+      "$100\u2013250k",
+      "$250k\u20131M",
+      "$1M+"
+    ],
+    "counts": [
+      16619,
+      43496,
+      46342,
+      43706,
+      22433,
+      5133,
+      4045,
+      2287,
+      1344
+    ]
+  },
+  "scatter_sample": [
+    {
+      "kw": 3.74,
+      "cost": 14249.0,
+      "cpw": 3.81,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 3.96,
+      "cost": 12450.0,
+      "cpw": 3.14,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 1.75,
+      "cost": 9800.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 4.2,
+      "cost": 23575.0,
+      "cpw": 5.61,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 4.62,
+      "cost": 17851.0,
+      "cpw": 3.86,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 4.56,
+      "cost": 15960.0,
+      "cpw": 3.5,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 3.3,
+      "cost": 17118.0,
+      "cpw": 5.19,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 3.92,
+      "cost": 19600.0,
+      "cpw": 5.0,
+      "sector": "RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 4.42,
+      "cost": 18078.0,
+      "cpw": 4.09,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 4.0,
+      "cost": 26420.0,
+      "cpw": 6.61,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 3.91,
+      "cost": 12078.0,
+      "cpw": 3.09,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 4.0,
+      "cost": 22400.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 3.45,
+      "cost": 30244.0,
+      "cpw": 8.77,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 4.25,
+      "cost": 20957.0,
+      "cpw": 4.93,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 4.07,
+      "cost": 27424.0,
+      "cpw": 6.74,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 3.28,
+      "cost": 15573.0,
+      "cpw": 4.75,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 3.71,
+      "cost": 15478.0,
+      "cpw": 4.17,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 2.32,
+      "cost": 8915.0,
+      "cpw": 3.84,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 4.49,
+      "cost": 18897.0,
+      "cpw": 4.21,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 3.92,
+      "cost": 28990.0,
+      "cpw": 7.4,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 3.96,
+      "cost": 8439.0,
+      "cpw": 2.13,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 3.64,
+      "cost": 19992.0,
+      "cpw": 5.49,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 4.42,
+      "cost": 9401.0,
+      "cpw": 2.13,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 4.0,
+      "cost": 17360.0,
+      "cpw": 4.34,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 4.6,
+      "cost": 27838.0,
+      "cpw": 6.05,
+      "sector": "RESIDENTIAL",
+      "year": 2010
+    },
+    {
+      "kw": 3.2,
+      "cost": 18560.0,
+      "cpw": 5.8,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 3.5,
+      "cost": 17500.0,
+      "cpw": 5.0,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 2.64,
+      "cost": 28560.0,
+      "cpw": 10.82,
+      "sector": "RESIDENTIAL",
+      "year": 2006
+    },
+    {
+      "kw": 4.76,
+      "cost": 20624.0,
+      "cpw": 4.33,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 2.94,
+      "cost": 15215.0,
+      "cpw": 5.18,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 2.84,
+      "cost": 10994.0,
+      "cpw": 3.87,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 3.0,
+      "cost": 15000.0,
+      "cpw": 5.0,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 4.91,
+      "cost": 34317.0,
+      "cpw": 6.99,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 4.96,
+      "cost": 13822.0,
+      "cpw": 2.79,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 4.13,
+      "cost": 12716.0,
+      "cpw": 3.08,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 3.36,
+      "cost": 29000.0,
+      "cpw": 8.63,
+      "sector": "RESIDENTIAL",
+      "year": 2002
+    },
+    {
+      "kw": 3.68,
+      "cost": 13523.0,
+      "cpw": 3.67,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 4.9,
+      "cost": 31985.0,
+      "cpw": 6.53,
+      "sector": "RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 3.28,
+      "cost": 13175.0,
+      "cpw": 4.02,
+      "sector": "RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 2.5,
+      "cost": 14000.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 4.05,
+      "cost": 11325.0,
+      "cpw": 2.8,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 4.25,
+      "cost": 18067.0,
+      "cpw": 4.25,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 4.6,
+      "cost": 33212.0,
+      "cpw": 7.22,
+      "sector": "RESIDENTIAL",
+      "year": 2010
+    },
+    {
+      "kw": 4.13,
+      "cost": 13296.0,
+      "cpw": 3.22,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 4.85,
+      "cost": 27713.0,
+      "cpw": 5.71,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 4.48,
+      "cost": 15886.0,
+      "cpw": 3.55,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 4.45,
+      "cost": 11598.0,
+      "cpw": 2.61,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 3.57,
+      "cost": 16994.0,
+      "cpw": 4.76,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 3.78,
+      "cost": 16893.0,
+      "cpw": 4.47,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 2.69,
+      "cost": 11912.0,
+      "cpw": 4.43,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 3.0,
+      "cost": 10320.0,
+      "cpw": 3.44,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 2.1,
+      "cost": 14754.0,
+      "cpw": 7.03,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 4.0,
+      "cost": 16210.0,
+      "cpw": 4.05,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 3.65,
+      "cost": 27097.0,
+      "cpw": 7.42,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 4.4,
+      "cost": 18491.0,
+      "cpw": 4.2,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 4.7,
+      "cost": 32195.0,
+      "cpw": 6.85,
+      "sector": "RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 2.52,
+      "cost": 9071.0,
+      "cpw": 3.6,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 4.14,
+      "cost": 30106.0,
+      "cpw": 7.27,
+      "sector": "RESIDENTIAL",
+      "year": 2011
+    },
+    {
+      "kw": 3.27,
+      "cost": 15515.0,
+      "cpw": 4.74,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 2.76,
+      "cost": 27606.0,
+      "cpw": 10.0,
+      "sector": "RESIDENTIAL",
+      "year": 2010
+    },
+    {
+      "kw": 4.81,
+      "cost": 27947.0,
+      "cpw": 5.81,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 4.1,
+      "cost": 12231.0,
+      "cpw": 2.98,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 3.2,
+      "cost": 31783.0,
+      "cpw": 9.93,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 3.38,
+      "cost": 13519.0,
+      "cpw": 4.0,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 3.55,
+      "cost": 18238.0,
+      "cpw": 5.14,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 4.68,
+      "cost": 19850.0,
+      "cpw": 4.24,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 3.77,
+      "cost": 22235.0,
+      "cpw": 5.9,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 4.4,
+      "cost": 35718.0,
+      "cpw": 8.12,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 4.88,
+      "cost": 27696.0,
+      "cpw": 5.68,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 4.58,
+      "cost": 26823.0,
+      "cpw": 5.86,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 4.14,
+      "cost": 17636.0,
+      "cpw": 4.26,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 4.92,
+      "cost": 18334.0,
+      "cpw": 3.73,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 3.64,
+      "cost": 10525.0,
+      "cpw": 2.89,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 3.68,
+      "cost": 27326.0,
+      "cpw": 7.43,
+      "sector": "RESIDENTIAL",
+      "year": 2010
+    },
+    {
+      "kw": 3.4,
+      "cost": 17000.0,
+      "cpw": 5.0,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 4.38,
+      "cost": 18790.0,
+      "cpw": 4.29,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 4.06,
+      "cost": 25330.0,
+      "cpw": 6.24,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 4.0,
+      "cost": 17000.0,
+      "cpw": 4.25,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 4.84,
+      "cost": 24710.0,
+      "cpw": 5.11,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 3.22,
+      "cost": 18515.0,
+      "cpw": 5.75,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 6.5,
+      "cost": 36400.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 9.3,
+      "cost": 38839.0,
+      "cpw": 4.18,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 9.2,
+      "cost": 63808.0,
+      "cpw": 6.94,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 7.05,
+      "cost": 35238.0,
+      "cpw": 5.0,
+      "sector": "RESIDENTIAL",
+      "year": 2011
+    },
+    {
+      "kw": 6.0,
+      "cost": 36519.0,
+      "cpw": 6.09,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 8.19,
+      "cost": 16890.0,
+      "cpw": 2.06,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 7.54,
+      "cost": 19559.0,
+      "cpw": 2.59,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 6.12,
+      "cost": 24908.0,
+      "cpw": 4.07,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 6.8,
+      "cost": 44281.0,
+      "cpw": 6.51,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 5.76,
+      "cost": 47798.0,
+      "cpw": 8.3,
+      "sector": "RESIDENTIAL",
+      "year": 2007
+    },
+    {
+      "kw": 6.09,
+      "cost": 24360.0,
+      "cpw": 4.0,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 5.04,
+      "cost": 18648.0,
+      "cpw": 3.7,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 9.85,
+      "cost": 32127.0,
+      "cpw": 3.26,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 8.51,
+      "cost": 28067.0,
+      "cpw": 3.3,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 5.74,
+      "cost": 34531.0,
+      "cpw": 6.02,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 5.01,
+      "cost": 18305.0,
+      "cpw": 3.65,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 7.43,
+      "cost": 29192.0,
+      "cpw": 3.93,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 7.56,
+      "cost": 43344.0,
+      "cpw": 5.73,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 7.85,
+      "cost": 30958.0,
+      "cpw": 3.94,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 7.28,
+      "cost": 40772.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 7.42,
+      "cost": 26207.0,
+      "cpw": 3.53,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 5.25,
+      "cost": 24728.0,
+      "cpw": 4.71,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 6.87,
+      "cost": 26760.0,
+      "cpw": 3.9,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 8.84,
+      "cost": 37658.0,
+      "cpw": 4.26,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 7.82,
+      "cost": 29694.0,
+      "cpw": 3.8,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 7.4,
+      "cost": 22491.0,
+      "cpw": 3.04,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 8.19,
+      "cost": 27862.0,
+      "cpw": 3.4,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 6.0,
+      "cost": 34281.0,
+      "cpw": 5.71,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 6.8,
+      "cost": 27336.0,
+      "cpw": 4.02,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 7.02,
+      "cost": 26621.0,
+      "cpw": 3.79,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 6.6,
+      "cost": 23767.0,
+      "cpw": 3.6,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 7.83,
+      "cost": 38908.0,
+      "cpw": 4.97,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 7.98,
+      "cost": 24494.0,
+      "cpw": 3.07,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 7.5,
+      "cost": 35325.0,
+      "cpw": 4.71,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 9.81,
+      "cost": 41200.0,
+      "cpw": 4.2,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 6.65,
+      "cost": 22278.0,
+      "cpw": 3.35,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 7.65,
+      "cost": 52709.0,
+      "cpw": 6.89,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 5.84,
+      "cost": 27214.0,
+      "cpw": 4.66,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 7.14,
+      "cost": 19188.0,
+      "cpw": 2.69,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 7.8,
+      "cost": 43680.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 9.44,
+      "cost": 49533.0,
+      "cpw": 5.25,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 8.06,
+      "cost": 45136.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 6.8,
+      "cost": 15200.0,
+      "cpw": 2.24,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 6.56,
+      "cost": 23682.0,
+      "cpw": 3.61,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 8.4,
+      "cost": 66399.0,
+      "cpw": 7.9,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 7.8,
+      "cost": 35880.0,
+      "cpw": 4.6,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 5.1,
+      "cost": 19380.0,
+      "cpw": 3.8,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 6.54,
+      "cost": 34259.0,
+      "cpw": 5.24,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 5.11,
+      "cost": 22680.0,
+      "cpw": 4.44,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 9.27,
+      "cost": 33322.0,
+      "cpw": 3.59,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 6.72,
+      "cost": 28627.0,
+      "cpw": 4.26,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 8.91,
+      "cost": 57413.0,
+      "cpw": 6.44,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 7.28,
+      "cost": 21495.0,
+      "cpw": 2.95,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 7.78,
+      "cost": 62208.0,
+      "cpw": 8.0,
+      "sector": "RESIDENTIAL",
+      "year": 2009
+    },
+    {
+      "kw": 8.19,
+      "cost": 28217.0,
+      "cpw": 3.45,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 5.18,
+      "cost": 25985.0,
+      "cpw": 5.02,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 6.72,
+      "cost": 30912.0,
+      "cpw": 4.6,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 9.0,
+      "cost": 45000.0,
+      "cpw": 5.0,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 7.85,
+      "cost": 33476.0,
+      "cpw": 4.26,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 9.85,
+      "cost": 44957.0,
+      "cpw": 4.56,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 5.36,
+      "cost": 29988.0,
+      "cpw": 5.59,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 7.56,
+      "cost": 28288.0,
+      "cpw": 3.74,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 8.06,
+      "cost": 6545.0,
+      "cpw": 0.81,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 9.01,
+      "cost": 39825.0,
+      "cpw": 4.42,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 9.92,
+      "cost": 91180.0,
+      "cpw": 9.19,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2005
+    },
+    {
+      "kw": 6.76,
+      "cost": 22296.0,
+      "cpw": 3.3,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 5.23,
+      "cost": 28860.0,
+      "cpw": 5.52,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 7.4,
+      "cost": 30457.0,
+      "cpw": 4.12,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 7.3,
+      "cost": 15051.0,
+      "cpw": 2.06,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 9.35,
+      "cost": 33660.0,
+      "cpw": 3.6,
+      "sector": "RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 6.38,
+      "cost": 35700.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 7.85,
+      "cost": 52852.0,
+      "cpw": 6.73,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 6.7,
+      "cost": 20502.0,
+      "cpw": 3.06,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 6.0,
+      "cost": 25560.0,
+      "cpw": 4.26,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 8.4,
+      "cost": 43150.0,
+      "cpw": 5.14,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 5.49,
+      "cost": 20417.0,
+      "cpw": 3.72,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 5.1,
+      "cost": 21420.0,
+      "cpw": 4.2,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 9.02,
+      "cost": 29405.0,
+      "cpw": 3.26,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 5.88,
+      "cost": 29400.0,
+      "cpw": 5.0,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 5.4,
+      "cost": 33390.0,
+      "cpw": 6.18,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 12.18,
+      "cost": 42307.0,
+      "cpw": 3.47,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 11.02,
+      "cost": 41372.0,
+      "cpw": 3.75,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 11.6,
+      "cost": 54228.0,
+      "cpw": 4.67,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 15.5,
+      "cost": 39448.0,
+      "cpw": 2.54,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 22.25,
+      "cost": 86552.0,
+      "cpw": 3.89,
+      "sector": "RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 11.89,
+      "cost": 58481.0,
+      "cpw": 4.92,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 11.96,
+      "cost": 82524.0,
+      "cpw": 6.9,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2011
+    },
+    {
+      "kw": 12.26,
+      "cost": 24081.0,
+      "cpw": 1.96,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 11.55,
+      "cost": 32224.0,
+      "cpw": 2.79,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 11.34,
+      "cost": 37053.0,
+      "cpw": 3.27,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 10.4,
+      "cost": 27560.0,
+      "cpw": 2.65,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 13.5,
+      "cost": 43200.0,
+      "cpw": 3.2,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 18.29,
+      "cost": 89151.0,
+      "cpw": 4.87,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 10.66,
+      "cost": 59696.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 12.54,
+      "cost": 49187.0,
+      "cpw": 3.92,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 11.73,
+      "cost": 44555.0,
+      "cpw": 3.8,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 15.2,
+      "cost": 30549.0,
+      "cpw": 2.01,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 14.53,
+      "cost": 53736.0,
+      "cpw": 3.7,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 10.64,
+      "cost": 38235.0,
+      "cpw": 3.59,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 14.4,
+      "cost": 57532.0,
+      "cpw": 4.0,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 11.05,
+      "cost": 31455.0,
+      "cpw": 2.85,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 13.94,
+      "cost": 38945.0,
+      "cpw": 2.79,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 18.5,
+      "cost": 155018.0,
+      "cpw": 8.38,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 11.05,
+      "cost": 36882.0,
+      "cpw": 3.34,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 10.4,
+      "cost": 36816.0,
+      "cpw": 3.54,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 11.5,
+      "cost": 45425.0,
+      "cpw": 3.95,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 12.71,
+      "cost": 48836.0,
+      "cpw": 3.84,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 13.02,
+      "cost": 46383.0,
+      "cpw": 3.56,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 15.64,
+      "cost": 43647.0,
+      "cpw": 2.79,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 14.44,
+      "cost": 64065.0,
+      "cpw": 4.44,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 10.38,
+      "cost": 39450.0,
+      "cpw": 3.8,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 14.96,
+      "cost": 48000.0,
+      "cpw": 3.21,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 12.3,
+      "cost": 54995.0,
+      "cpw": 4.47,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 20.4,
+      "cost": 66585.0,
+      "cpw": 3.26,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 13.05,
+      "cost": 25500.0,
+      "cpw": 1.95,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 16.08,
+      "cost": 61031.0,
+      "cpw": 3.8,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 10.26,
+      "cost": 38367.0,
+      "cpw": 3.74,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 10.8,
+      "cost": 45676.0,
+      "cpw": 4.23,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 18.0,
+      "cost": 106661.0,
+      "cpw": 5.93,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 13.73,
+      "cost": 59383.0,
+      "cpw": 4.33,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 13.26,
+      "cost": 47134.0,
+      "cpw": 3.55,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 10.66,
+      "cost": 54285.0,
+      "cpw": 5.09,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 10.44,
+      "cost": 32886.0,
+      "cpw": 3.15,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 11.2,
+      "cost": 41856.0,
+      "cpw": 3.74,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 13.92,
+      "cost": 34421.0,
+      "cpw": 2.47,
+      "sector": "RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 16.68,
+      "cost": 45663.0,
+      "cpw": 2.74,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 20.25,
+      "cost": 60750.0,
+      "cpw": 3.0,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 18.27,
+      "cost": 52266.0,
+      "cpw": 2.86,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 16.56,
+      "cost": 49873.0,
+      "cpw": 3.01,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 13.53,
+      "cost": 43034.0,
+      "cpw": 3.18,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 11.47,
+      "cost": 33235.0,
+      "cpw": 2.9,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 13.92,
+      "cost": 38784.0,
+      "cpw": 2.79,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 12.0,
+      "cost": 47400.0,
+      "cpw": 3.95,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 16.12,
+      "cost": 68671.0,
+      "cpw": 4.26,
+      "sector": "RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 10.2,
+      "cost": 41956.0,
+      "cpw": 4.11,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 10.2,
+      "cost": 36720.0,
+      "cpw": 3.6,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 10.2,
+      "cost": 33153.0,
+      "cpw": 3.25,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 23.26,
+      "cost": 115000.0,
+      "cpw": 4.94,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 10.88,
+      "cost": 44642.0,
+      "cpw": 4.1,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 12.49,
+      "cost": 69972.0,
+      "cpw": 5.6,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 12.95,
+      "cost": 47523.0,
+      "cpw": 3.67,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 10.2,
+      "cost": 34068.0,
+      "cpw": 3.34,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 12.32,
+      "cost": 36844.0,
+      "cpw": 2.99,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 10.08,
+      "cost": 42624.0,
+      "cpw": 4.23,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 14.4,
+      "cost": 48580.0,
+      "cpw": 3.37,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 10.56,
+      "cost": 36000.0,
+      "cpw": 3.41,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 12.71,
+      "cost": 27944.0,
+      "cpw": 2.2,
+      "sector": "RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 10.4,
+      "cost": 37063.0,
+      "cpw": 3.56,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 11.07,
+      "cost": 40262.0,
+      "cpw": 3.64,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 17.6,
+      "cost": 46288.0,
+      "cpw": 2.63,
+      "sector": "RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 13.44,
+      "cost": 62709.0,
+      "cpw": 4.67,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 12.0,
+      "cost": 64252.0,
+      "cpw": 5.35,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 10.65,
+      "cost": 31808.0,
+      "cpw": 2.99,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 19.62,
+      "cost": 71261.0,
+      "cpw": 3.63,
+      "sector": "RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 10.11,
+      "cost": 59943.0,
+      "cpw": 5.93,
+      "sector": "RESIDENTIAL",
+      "year": 2010
+    },
+    {
+      "kw": 10.12,
+      "cost": 48070.0,
+      "cpw": 4.75,
+      "sector": "RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 13.94,
+      "cost": 53985.0,
+      "cpw": 3.87,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 11.9,
+      "cost": 38080.0,
+      "cpw": 3.2,
+      "sector": "RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 10.73,
+      "cost": 32345.0,
+      "cpw": 3.01,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 24.75,
+      "cost": 225525.0,
+      "cpw": 9.11,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2010
+    },
+    {
+      "kw": 32.43,
+      "cost": 73562.0,
+      "cpw": 2.27,
+      "sector": "RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 50.49,
+      "cost": 197121.0,
+      "cpw": 3.9,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 65.0,
+      "cost": 163664.0,
+      "cpw": 2.52,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 70.68,
+      "cost": 167192.0,
+      "cpw": 2.37,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 28.0,
+      "cost": 82325.0,
+      "cpw": 2.94,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 37.73,
+      "cost": 82953.0,
+      "cpw": 2.2,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 27.0,
+      "cost": 133900.0,
+      "cpw": 4.96,
+      "sector": "RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 25.76,
+      "cost": 51000.0,
+      "cpw": 1.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 62.0,
+      "cost": 236562.0,
+      "cpw": 3.82,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 40.76,
+      "cost": 188288.0,
+      "cpw": 4.62,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 38.16,
+      "cost": 213152.0,
+      "cpw": 5.59,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 43.0,
+      "cost": 156366.0,
+      "cpw": 3.64,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 26.16,
+      "cost": 87805.0,
+      "cpw": 3.36,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 58.3,
+      "cost": 201000.0,
+      "cpw": 3.45,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 33.0,
+      "cost": 107250.0,
+      "cpw": 3.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 51.84,
+      "cost": 133700.0,
+      "cpw": 2.58,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 47.88,
+      "cost": 185958.0,
+      "cpw": 3.88,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 28.0,
+      "cost": 177702.0,
+      "cpw": 6.35,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 49.68,
+      "cost": 427264.0,
+      "cpw": 8.6,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2008
+    },
+    {
+      "kw": 63.05,
+      "cost": 154473.0,
+      "cpw": 2.45,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 40.59,
+      "cost": 97416.0,
+      "cpw": 2.4,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 49.32,
+      "cost": 204496.0,
+      "cpw": 4.15,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 25.11,
+      "cost": 52246.0,
+      "cpw": 2.08,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 26.1,
+      "cost": 81500.0,
+      "cpw": 3.12,
+      "sector": "RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 39.6,
+      "cost": 129150.0,
+      "cpw": 3.26,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 25.16,
+      "cost": 170100.0,
+      "cpw": 6.76,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2011
+    },
+    {
+      "kw": 31.16,
+      "cost": 103482.0,
+      "cpw": 3.32,
+      "sector": "RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 50.4,
+      "cost": 428400.0,
+      "cpw": 8.5,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2008
+    },
+    {
+      "kw": 54.88,
+      "cost": 383000.0,
+      "cpw": 6.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 52.0,
+      "cost": 218750.0,
+      "cpw": 4.21,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2012
+    },
+    {
+      "kw": 77.88,
+      "cost": 382912.0,
+      "cpw": 4.92,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 34.0,
+      "cost": 303400.0,
+      "cpw": 8.92,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 67.2,
+      "cost": 200257.0,
+      "cpw": 2.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 33.2,
+      "cost": 82336.0,
+      "cpw": 2.48,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 35.64,
+      "cost": 137214.0,
+      "cpw": 3.85,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 96.79,
+      "cost": 508853.0,
+      "cpw": 5.26,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 34.56,
+      "cost": 172800.0,
+      "cpw": 5.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2012
+    },
+    {
+      "kw": 27.74,
+      "cost": 69350.0,
+      "cpw": 2.5,
+      "sector": "RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 40.42,
+      "cost": 135635.0,
+      "cpw": 3.36,
+      "sector": "RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 35.2,
+      "cost": 109640.0,
+      "cpw": 3.11,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 50.0,
+      "cost": 196200.0,
+      "cpw": 3.92,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 26.4,
+      "cost": 138600.0,
+      "cpw": 5.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2012
+    },
+    {
+      "kw": 61.2,
+      "cost": 224694.0,
+      "cpw": 3.67,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 36.55,
+      "cost": 112484.0,
+      "cpw": 3.08,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 25.3,
+      "cost": 99900.0,
+      "cpw": 3.95,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2012
+    },
+    {
+      "kw": 51.0,
+      "cost": 218117.0,
+      "cpw": 4.28,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2012
+    },
+    {
+      "kw": 45.6,
+      "cost": 227088.0,
+      "cpw": 4.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 40.3,
+      "cost": 119961.0,
+      "cpw": 2.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 56.07,
+      "cost": 187834.0,
+      "cpw": 3.35,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 58.46,
+      "cost": 313800.0,
+      "cpw": 5.37,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 44.16,
+      "cost": 271218.0,
+      "cpw": 6.14,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2011
+    },
+    {
+      "kw": 26.24,
+      "cost": 88700.0,
+      "cpw": 3.38,
+      "sector": "RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 48.8,
+      "cost": 437758.0,
+      "cpw": 8.97,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2012
+    },
+    {
+      "kw": 27.0,
+      "cost": 108000.0,
+      "cpw": 4.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 51.82,
+      "cost": 133700.0,
+      "cpw": 2.58,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 54.32,
+      "cost": 129900.0,
+      "cpw": 2.39,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 34.56,
+      "cost": 77264.0,
+      "cpw": 2.24,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 35.96,
+      "cost": 131850.0,
+      "cpw": 3.67,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 34.72,
+      "cost": 176741.0,
+      "cpw": 5.09,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 34.32,
+      "cost": 100280.0,
+      "cpw": 2.92,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 38.22,
+      "cost": 200000.0,
+      "cpw": 5.23,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 25.2,
+      "cost": 65875.0,
+      "cpw": 2.61,
+      "sector": "RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 71.04,
+      "cost": 279205.0,
+      "cpw": 3.93,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 41.86,
+      "cost": 85538.0,
+      "cpw": 2.04,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 67.76,
+      "cost": 203280.0,
+      "cpw": 3.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 51.08,
+      "cost": 250992.0,
+      "cpw": 4.91,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 31.82,
+      "cost": 105965.0,
+      "cpw": 3.33,
+      "sector": "RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 48.4,
+      "cost": 261246.0,
+      "cpw": 5.4,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 98.28,
+      "cost": 224900.0,
+      "cpw": 2.29,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 25.2,
+      "cost": 125486.0,
+      "cpw": 4.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 65.8,
+      "cost": 146125.0,
+      "cpw": 2.22,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 49.92,
+      "cost": 225000.0,
+      "cpw": 4.51,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2012
+    },
+    {
+      "kw": 27.65,
+      "cost": 92628.0,
+      "cpw": 3.35,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 52.92,
+      "cost": 368049.0,
+      "cpw": 6.95,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2011
+    },
+    {
+      "kw": 81.0,
+      "cost": 484380.0,
+      "cpw": 5.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2010
+    },
+    {
+      "kw": 34.56,
+      "cost": 235122.0,
+      "cpw": 6.8,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2012
+    },
+    {
+      "kw": 25.2,
+      "cost": 58433.0,
+      "cpw": 2.32,
+      "sector": "RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 74.8,
+      "cost": 261772.0,
+      "cpw": 3.5,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 49.5,
+      "cost": 160955.0,
+      "cpw": 3.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 33.21,
+      "cost": 93300.0,
+      "cpw": 2.81,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 205.4,
+      "cost": 421070.0,
+      "cpw": 2.05,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 175.23,
+      "cost": 584030.0,
+      "cpw": 3.33,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 200.64,
+      "cost": 570000.0,
+      "cpw": 2.84,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 201.0,
+      "cost": 622610.0,
+      "cpw": 3.1,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 217.8,
+      "cost": 219124.0,
+      "cpw": 1.01,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 497.13,
+      "cost": 1060194.0,
+      "cpw": 2.13,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 198.0,
+      "cost": 623595.0,
+      "cpw": 3.15,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 217.56,
+      "cost": 939632.0,
+      "cpw": 4.32,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 291.74,
+      "cost": 749576.0,
+      "cpw": 2.57,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 196.02,
+      "cost": 643500.0,
+      "cpw": 3.28,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 140.25,
+      "cost": 204094.0,
+      "cpw": 1.46,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 206.91,
+      "cost": 323300.0,
+      "cpw": 1.56,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 160.2,
+      "cost": 479500.0,
+      "cpw": 2.99,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 449.63,
+      "cost": 1010000.0,
+      "cpw": 2.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 194.24,
+      "cost": 500500.0,
+      "cpw": 2.58,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 364.62,
+      "cost": 1164934.0,
+      "cpw": 3.19,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 201.7,
+      "cost": 461538.0,
+      "cpw": 2.29,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 122.4,
+      "cost": 395000.0,
+      "cpw": 3.23,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 117.0,
+      "cost": 237120.0,
+      "cpw": 2.03,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 192.0,
+      "cost": 603900.0,
+      "cpw": 3.15,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 219.52,
+      "cost": 829875.0,
+      "cpw": 3.78,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 136.8,
+      "cost": 410400.0,
+      "cpw": 3.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 421.8,
+      "cost": 881941.0,
+      "cpw": 2.09,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 277.6,
+      "cost": 776412.0,
+      "cpw": 2.8,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 102.3,
+      "cost": 216914.0,
+      "cpw": 2.12,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 364.65,
+      "cost": 1060677.0,
+      "cpw": 2.91,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 100.8,
+      "cost": 289018.0,
+      "cpw": 2.87,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 314.39,
+      "cost": 1108530.0,
+      "cpw": 3.53,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 335.2,
+      "cost": 526264.0,
+      "cpw": 1.57,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 115.2,
+      "cost": 474344.0,
+      "cpw": 4.12,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 136.08,
+      "cost": 310704.0,
+      "cpw": 2.28,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 389.6,
+      "cost": 666216.0,
+      "cpw": 1.71,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 112.23,
+      "cost": 454784.0,
+      "cpw": 4.05,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 253.26,
+      "cost": 632810.0,
+      "cpw": 2.5,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 127.17,
+      "cost": 252999.0,
+      "cpw": 1.99,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 199.66,
+      "cost": 933461.0,
+      "cpw": 4.68,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 151.15,
+      "cost": 632448.0,
+      "cpw": 4.18,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 194.74,
+      "cost": 1176000.0,
+      "cpw": 6.04,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 128.19,
+      "cost": 472025.0,
+      "cpw": 3.68,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 225.42,
+      "cost": 527500.0,
+      "cpw": 2.34,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 168.8,
+      "cost": 341523.0,
+      "cpw": 2.02,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 195.84,
+      "cost": 490969.0,
+      "cpw": 2.51,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 499.79,
+      "cost": 1449391.0,
+      "cpw": 2.9,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 197.34,
+      "cost": 632448.0,
+      "cpw": 3.2,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 232.05,
+      "cost": 553684.0,
+      "cpw": 2.39,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 219.52,
+      "cost": 829875.0,
+      "cpw": 3.78,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 339.9,
+      "cost": 1900000.0,
+      "cpw": 5.59,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 253.17,
+      "cost": 626411.0,
+      "cpw": 2.47,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 198.0,
+      "cost": 632448.0,
+      "cpw": 3.19,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 119.97,
+      "cost": 400646.0,
+      "cpw": 3.34,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 194.02,
+      "cost": 805200.0,
+      "cpw": 4.15,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 268.0,
+      "cost": 664640.0,
+      "cpw": 2.48,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 180.58,
+      "cost": 285500.0,
+      "cpw": 1.58,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 199.1,
+      "cost": 323520.0,
+      "cpw": 1.62,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 179.56,
+      "cost": 792376.0,
+      "cpw": 4.41,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 140.8,
+      "cost": 269444.0,
+      "cpw": 1.91,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 135.4,
+      "cost": 305000.0,
+      "cpw": 2.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 190.74,
+      "cost": 563504.0,
+      "cpw": 2.95,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 250.16,
+      "cost": 650000.0,
+      "cpw": 2.6,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 100.44,
+      "cost": 294289.0,
+      "cpw": 2.93,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 156.0,
+      "cost": 253204.0,
+      "cpw": 1.62,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 143.52,
+      "cost": 299957.0,
+      "cpw": 2.09,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 139.25,
+      "cost": 568400.0,
+      "cpw": 4.08,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 486.88,
+      "cost": 858076.0,
+      "cpw": 1.76,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 172.4,
+      "cost": 371826.0,
+      "cpw": 2.16,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 104.64,
+      "cost": 296590.0,
+      "cpw": 2.83,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 105.08,
+      "cost": 419950.0,
+      "cpw": 4.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 159.52,
+      "cost": 387060.0,
+      "cpw": 2.43,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 463.14,
+      "cost": 1469653.0,
+      "cpw": 3.17,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 299.48,
+      "cost": 726925.0,
+      "cpw": 2.43,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 276.65,
+      "cost": 898560.0,
+      "cpw": 3.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 329.28,
+      "cost": 1184968.0,
+      "cpw": 3.6,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 188.24,
+      "cost": 565500.0,
+      "cpw": 3.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 134.48,
+      "cost": 386049.0,
+      "cpw": 2.87,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 219.52,
+      "cost": 829875.0,
+      "cpw": 3.78,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 112.0,
+      "cost": 498471.0,
+      "cpw": 4.45,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 376.36,
+      "cost": 754200.0,
+      "cpw": 2.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 195.0,
+      "cost": 632448.0,
+      "cpw": 3.24,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 175.95,
+      "cost": 316710.0,
+      "cpw": 1.8,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 104.52,
+      "cost": 225000.0,
+      "cpw": 2.15,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 1008.0,
+      "cost": 3036310.0,
+      "cpw": 3.01,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 749.62,
+      "cost": 1346730.0,
+      "cpw": 1.8,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 743.04,
+      "cost": 2199304.0,
+      "cpw": 2.96,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 947.92,
+      "cost": 2323050.0,
+      "cpw": 2.45,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 1927.8,
+      "cost": 2757070.0,
+      "cpw": 1.43,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 749.1,
+      "cost": 1684523.0,
+      "cpw": 2.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 767.6,
+      "cost": 1903648.0,
+      "cpw": 2.48,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 648.0,
+      "cost": 1400000.0,
+      "cpw": 2.16,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 555.56,
+      "cost": 1472522.0,
+      "cpw": 2.65,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 662.72,
+      "cost": 1657600.0,
+      "cpw": 2.5,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 1974.04,
+      "cost": 6177000.0,
+      "cpw": 3.13,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 819.72,
+      "cost": 850000.0,
+      "cpw": 1.04,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 1059.3,
+      "cost": 2945234.0,
+      "cpw": 2.78,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 1258.56,
+      "cost": 3498796.0,
+      "cpw": 2.78,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 782.46,
+      "cost": 1682289.0,
+      "cpw": 2.15,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 1981.44,
+      "cost": 5038742.0,
+      "cpw": 2.54,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 1428.84,
+      "cost": 4867411.0,
+      "cpw": 3.41,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 1252.16,
+      "cost": 1599147.0,
+      "cpw": 1.28,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 743.07,
+      "cost": 1852809.0,
+      "cpw": 2.49,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 828.94,
+      "cost": 1580000.0,
+      "cpw": 1.91,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 749.0,
+      "cost": 1509520.0,
+      "cpw": 2.02,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 1405.3,
+      "cost": 3500000.0,
+      "cpw": 2.49,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 568.74,
+      "cost": 798553.0,
+      "cpw": 1.4,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 785.4,
+      "cost": 2295000.0,
+      "cpw": 2.92,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 677.28,
+      "cost": 1093944.0,
+      "cpw": 1.62,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 1178.0,
+      "cost": 4586194.0,
+      "cpw": 3.89,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 997.92,
+      "cost": 1503000.0,
+      "cpw": 1.51,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 582.96,
+      "cost": 1259088.0,
+      "cpw": 2.16,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 962.55,
+      "cost": 1955000.0,
+      "cpw": 2.03,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 601.8,
+      "cost": 692070.0,
+      "cpw": 1.15,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 515.57,
+      "cost": 4965340.0,
+      "cpw": 9.63,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 954.72,
+      "cost": 1537189.0,
+      "cpw": 1.61,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 674.1,
+      "cost": 1100000.0,
+      "cpw": 1.63,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 719.44,
+      "cost": 1470000.0,
+      "cpw": 2.04,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 650.87,
+      "cost": 1547816.0,
+      "cpw": 2.38,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 630.72,
+      "cost": 1250000.0,
+      "cpw": 1.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 712.8,
+      "cost": 1140000.0,
+      "cpw": 1.6,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 622.86,
+      "cost": 1232010.0,
+      "cpw": 1.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 538.0,
+      "cost": 1614055.0,
+      "cpw": 3.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2014
+    },
+    {
+      "kw": 1683.6,
+      "cost": 5050800.0,
+      "cpw": 3.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 850.65,
+      "cost": 1609150.0,
+      "cpw": 1.89,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 538.02,
+      "cost": 1997813.0,
+      "cpw": 3.71,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 723.84,
+      "cost": 1372000.0,
+      "cpw": 1.9,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 1689.12,
+      "cost": 4707186.0,
+      "cpw": 2.79,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 1730.14,
+      "cost": 4216240.0,
+      "cpw": 2.44,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 731.25,
+      "cost": 1839150.0,
+      "cpw": 2.52,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 747.63,
+      "cost": 1372415.0,
+      "cpw": 1.84,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 690.1,
+      "cost": 1439439.0,
+      "cpw": 2.09,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 989.72,
+      "cost": 6001200.0,
+      "cpw": 6.06,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 678.24,
+      "cost": 1711951.0,
+      "cpw": 2.52,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 693.12,
+      "cost": 1797474.0,
+      "cpw": 2.59,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 1501.47,
+      "cost": 3975326.0,
+      "cpw": 2.65,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 563.2,
+      "cost": 1337280.0,
+      "cpw": 2.37,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 1992.6,
+      "cost": 4894556.0,
+      "cpw": 2.46,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 868.32,
+      "cost": 2633478.0,
+      "cpw": 3.03,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 1751.75,
+      "cost": 2921083.0,
+      "cpw": 1.67,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 1982.68,
+      "cost": 2577248.0,
+      "cpw": 1.3,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 758.16,
+      "cost": 1138320.0,
+      "cpw": 1.5,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 1247.4,
+      "cost": 1827270.0,
+      "cpw": 1.46,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 1829.52,
+      "cost": 1307166.0,
+      "cpw": 0.71,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 582.48,
+      "cost": 2040000.0,
+      "cpw": 3.5,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 1101.6,
+      "cost": 2834640.0,
+      "cpw": 2.57,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 744.34,
+      "cost": 1273950.0,
+      "cpw": 1.71,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 590.2,
+      "cost": 1020353.0,
+      "cpw": 1.73,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 999.47,
+      "cost": 2170000.0,
+      "cpw": 2.17,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 557.48,
+      "cost": 1620601.0,
+      "cpw": 2.91,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 1533.87,
+      "cost": 5898500.0,
+      "cpw": 3.85,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 848.64,
+      "cost": 1870000.0,
+      "cpw": 2.2,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2015
+    },
+    {
+      "kw": 1000.35,
+      "cost": 2150000.0,
+      "cpw": 2.15,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 992.88,
+      "cost": 2232800.0,
+      "cpw": 2.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2016
+    },
+    {
+      "kw": 581.4,
+      "cost": 1579302.0,
+      "cpw": 2.72,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 953.7,
+      "cost": 2556558.0,
+      "cpw": 2.68,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2013
+    },
+    {
+      "kw": 1419.71,
+      "cost": 2557437.0,
+      "cpw": 1.8,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 575.64,
+      "cost": 1064934.0,
+      "cpw": 1.85,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 565.11,
+      "cost": 1260173.0,
+      "cpw": 2.23,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 646.8,
+      "cost": 1940400.0,
+      "cpw": 3.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 1900.8,
+      "cost": 5284224.0,
+      "cpw": 2.78,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 624.24,
+      "cost": 777000.0,
+      "cpw": 1.24,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 1088.0,
+      "cost": 1841504.0,
+      "cpw": 1.69,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 500.64,
+      "cost": 854827.0,
+      "cpw": 1.71,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 6584.76,
+      "cost": 7250000.0,
+      "cpw": 1.1,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 6002.1,
+      "cost": 9611720.0,
+      "cpw": 1.6,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 3917.16,
+      "cost": 6317999.0,
+      "cpw": 1.61,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 3981.12,
+      "cost": 5098392.0,
+      "cpw": 1.28,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 2627.52,
+      "cost": 5966422.0,
+      "cpw": 2.27,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 2400.16,
+      "cost": 4250000.0,
+      "cpw": 1.77,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 4492.8,
+      "cost": 6739200.0,
+      "cpw": 1.5,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 7207.2,
+      "cost": 10594584.0,
+      "cpw": 1.47,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 2434.32,
+      "cost": 4857803.0,
+      "cpw": 2.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 5466.03,
+      "cost": 9414372.0,
+      "cpw": 1.72,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 2758.86,
+      "cost": 4691586.0,
+      "cpw": 1.7,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 5867.68,
+      "cost": 8346240.0,
+      "cpw": 1.42,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 4356.95,
+      "cost": 9870000.0,
+      "cpw": 2.27,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 5054.4,
+      "cost": 6747624.0,
+      "cpw": 1.33,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 4954.42,
+      "cost": 5909760.0,
+      "cpw": 1.19,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 6490.9,
+      "cost": 9899012.0,
+      "cpw": 1.53,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 7519.2,
+      "cost": 10000000.0,
+      "cpw": 1.33,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 4590.3,
+      "cost": 6000000.0,
+      "cpw": 1.31,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 6800.21,
+      "cost": 9596621.0,
+      "cpw": 1.41,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 2630.61,
+      "cost": 7569772.0,
+      "cpw": 2.88,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 2772.0,
+      "cost": 3702420.0,
+      "cpw": 1.34,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 7363.59,
+      "cost": 7220000.0,
+      "cpw": 0.98,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 2812.32,
+      "cost": 6162715.0,
+      "cpw": 2.19,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 3321.0,
+      "cost": 4317306.0,
+      "cpw": 1.3,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 7022.4,
+      "cost": 7486454.0,
+      "cpw": 1.07,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 6744.92,
+      "cost": 5986111.0,
+      "cpw": 0.89,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 2035.5,
+      "cost": 4658743.0,
+      "cpw": 2.29,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 2535.52,
+      "cost": 3011948.0,
+      "cpw": 1.19,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 2797.74,
+      "cost": 4809022.0,
+      "cpw": 1.72,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 7560.81,
+      "cost": 13807725.0,
+      "cpw": 1.83,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 2434.32,
+      "cost": 3935000.0,
+      "cpw": 1.62,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 3017.25,
+      "cost": 3778858.0,
+      "cpw": 1.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 7556.08,
+      "cost": 6644325.0,
+      "cpw": 0.88,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 3006.18,
+      "cost": 6190000.0,
+      "cpw": 2.06,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 5992.41,
+      "cost": 4215200.0,
+      "cpw": 0.7,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 7006.25,
+      "cost": 7231000.0,
+      "cpw": 1.03,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 2993.76,
+      "cost": 5320000.0,
+      "cpw": 1.78,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 2550.6,
+      "cost": 5600308.0,
+      "cpw": 2.2,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 5531.76,
+      "cost": 9832888.0,
+      "cpw": 1.78,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 7022.43,
+      "cost": 9750000.0,
+      "cpw": 1.39,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 2902.25,
+      "cost": 6943161.0,
+      "cpw": 2.39,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 4498.2,
+      "cost": 10532683.0,
+      "cpw": 2.34,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 4021.87,
+      "cost": 3040000.0,
+      "cpw": 0.76,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 4040.4,
+      "cost": 5101200.0,
+      "cpw": 1.26,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 6998.94,
+      "cost": 10156593.0,
+      "cpw": 1.45,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 2791.86,
+      "cost": 2674724.0,
+      "cpw": 0.96,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 2773.98,
+      "cost": 8127761.0,
+      "cpw": 2.93,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2018
+    },
+    {
+      "kw": 2405.52,
+      "cost": 2856384.0,
+      "cpw": 1.19,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 3001.44,
+      "cost": 3759122.0,
+      "cpw": 1.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 3063.26,
+      "cost": 3237711.0,
+      "cpw": 1.06,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 6145.36,
+      "cost": 6996734.0,
+      "cpw": 1.14,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 6542.64,
+      "cost": 6200000.0,
+      "cpw": 0.95,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 5131.12,
+      "cost": 10671349.0,
+      "cpw": 2.08,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 7230.6,
+      "cost": 11139462.0,
+      "cpw": 1.54,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 8310.96,
+      "cost": 8421446.0,
+      "cpw": 1.01,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 7076.16,
+      "cost": 10500000.0,
+      "cpw": 1.48,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 2494.7,
+      "cost": 4715986.0,
+      "cpw": 1.89,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 7498.92,
+      "cost": 7246128.0,
+      "cpw": 0.97,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 5363.82,
+      "cost": 10766813.0,
+      "cpw": 2.01,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 2854.44,
+      "cost": 5325000.0,
+      "cpw": 1.87,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2017
+    },
+    {
+      "kw": 7452.0,
+      "cost": 11855359.0,
+      "cpw": 1.59,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2024
+    },
+    {
+      "kw": 7749.0,
+      "cost": 14005325.0,
+      "cpw": 1.81,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 2942.94,
+      "cost": 4365000.0,
+      "cpw": 1.48,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 2509.71,
+      "cost": 3586450.0,
+      "cpw": 1.43,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 2782.08,
+      "cost": 4857803.0,
+      "cpw": 1.75,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 7556.08,
+      "cost": 6644325.0,
+      "cpw": 0.88,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 3044.52,
+      "cost": 6409485.0,
+      "cpw": 2.11,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2019
+    },
+    {
+      "kw": 6043.96,
+      "cost": 7700000.0,
+      "cpw": 1.27,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 4124.12,
+      "cost": 6249568.0,
+      "cpw": 1.52,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 4659.72,
+      "cost": 4436250.0,
+      "cpw": 0.95,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 6066.06,
+      "cost": 8209607.0,
+      "cpw": 1.35,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 6901.2,
+      "cost": 6887520.0,
+      "cpw": 1.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2020
+    },
+    {
+      "kw": 6403.63,
+      "cost": 7544784.0,
+      "cpw": 1.18,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 5475.6,
+      "cost": 8927500.0,
+      "cpw": 1.63,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 5573.88,
+      "cost": 9886177.0,
+      "cpw": 1.77,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2025
+    },
+    {
+      "kw": 4136.6,
+      "cost": 4750000.0,
+      "cpw": 1.15,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2023
+    },
+    {
+      "kw": 3334.76,
+      "cost": 3040000.0,
+      "cpw": 0.91,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2026
+    },
+    {
+      "kw": 6908.4,
+      "cost": 8704800.0,
+      "cpw": 1.26,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    },
+    {
+      "kw": 5888.48,
+      "cost": 5915000.0,
+      "cpw": 1.0,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2022
+    },
+    {
+      "kw": 2621.43,
+      "cost": 3270290.0,
+      "cpw": 1.25,
+      "sector": "NON-RESIDENTIAL",
+      "year": 2021
+    }
+  ],
+  "yearly": {
+    "years": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "projects": [
+      2,
+      11,
+      183,
+      185,
+      213,
+      209,
+      439,
+      643,
+      806,
+      1516,
+      2291,
+      2194,
+      3165,
+      4369,
+      9414,
+      18303,
+      20475,
+      13574,
+      10667,
+      10615,
+      9185,
+      11539,
+      12869,
+      18639,
+      16394,
+      13956,
+      3549
+    ],
+    "avg_cost": [
+      10567.0,
+      19601.0,
+      36397.0,
+      39119.0,
+      38877.0,
+      46242.0,
+      48118.0,
+      49060.0,
+      55050.0,
+      61777.0,
+      69599.0,
+      76671.0,
+      70609.0,
+      69643.0,
+      52423.0,
+      44229.0,
+      41825.0,
+      53718.0,
+      70878.0,
+      82924.0,
+      87008.0,
+      90466.0,
+      104247.0,
+      74177.0,
+      103206.0,
+      132871.0,
+      319508.0
+    ],
+    "median_cost": [
+      10567.0,
+      21900.0,
+      31600.0,
+      35690.0,
+      34069.0,
+      40000.0,
+      41375.0,
+      42960.0,
+      44405.0,
+      47032.0,
+      48510.0,
+      43770.0,
+      39200.0,
+      34425.0,
+      34478.0,
+      33015.0,
+      29459.0,
+      27424.0,
+      26071.0,
+      26919.0,
+      26984.0,
+      29820.0,
+      32250.0,
+      33184.0,
+      32781.0,
+      36301.0,
+      43134.0
+    ],
+    "avg_cpw": [
+      8.81,
+      8.18,
+      8.52,
+      7.59,
+      7.75,
+      7.76,
+      7.91,
+      8.34,
+      8.36,
+      8.03,
+      7.17,
+      6.28,
+      5.47,
+      4.81,
+      4.74,
+      4.56,
+      4.24,
+      4.1,
+      3.94,
+      3.99,
+      4.0,
+      4.05,
+      4.23,
+      4.48,
+      4.35,
+      4.33,
+      4.05
+    ],
+    "median_cpw": [
+      8.81,
+      9.08,
+      8.67,
+      7.51,
+      7.58,
+      7.52,
+      7.9,
+      8.4,
+      8.3,
+      8.06,
+      7.0,
+      6.01,
+      5.08,
+      4.84,
+      4.9,
+      4.54,
+      4.16,
+      4.15,
+      3.87,
+      3.84,
+      3.73,
+      3.7,
+      3.92,
+      4.09,
+      3.79,
+      3.83,
+      3.7
+    ],
+    "total_mw": [
+      0.0,
+      0.0,
+      0.8,
+      1.0,
+      1.1,
+      1.3,
+      2.7,
+      3.8,
+      5.4,
+      11.7,
+      22.4,
+      26.7,
+      42.4,
+      74.4,
+      121.1,
+      199.8,
+      227.4,
+      231.2,
+      283.2,
+      394.2,
+      401.6,
+      557.0,
+      739.8,
+      682.0,
+      904.6,
+      972.3,
+      663.0
+    ],
+    "avg_kw": [
+      1.2,
+      2.34,
+      4.53,
+      5.33,
+      5.22,
+      6.17,
+      6.21,
+      5.97,
+      6.66,
+      7.7,
+      9.79,
+      12.19,
+      13.4,
+      17.04,
+      12.86,
+      10.92,
+      11.1,
+      17.03,
+      26.54,
+      37.14,
+      43.73,
+      48.27,
+      57.49,
+      36.59,
+      55.18,
+      69.67,
+      186.8
+    ]
+  },
+  "sectors": [
+    {
+      "sector": "Non-Residential",
+      "projects": 10305,
+      "avg_cost": 860687.0,
+      "median_cost": 158704.0,
+      "avg_cpw": 4.13,
+      "median_cpw": 3.59,
+      "avg_kw": 500.73,
+      "total_mw": 5160.0
+    },
+    {
+      "sector": "Residential",
+      "projects": 175100,
+      "avg_cost": 34158.0,
+      "median_cost": 30793.0,
+      "avg_cpw": 4.47,
+      "median_cpw": 4.18,
+      "avg_kw": 8.06,
+      "total_mw": 1410.9
+    }
+  ],
+  "purchase_types": [
+    {
+      "purchase_type": "Purchase",
+      "projects": 106546,
+      "median_cost": 34514.0,
+      "avg_cost": 62383.0,
+      "median_cpw": 4.01
+    },
+    {
+      "purchase_type": "Lease",
+      "projects": 57419,
+      "median_cost": 26200.0,
+      "avg_cost": 69884.0,
+      "median_cpw": 4.17
+    },
+    {
+      "purchase_type": "Power Purchase Agreement",
+      "projects": 16356,
+      "median_cost": 30072.0,
+      "avg_cost": 229789.0,
+      "median_cpw": 4.65
+    },
+    {
+      "purchase_type": "Not Reported",
+      "projects": 5084,
+      "median_cost": 43390.0,
+      "avg_cost": 85101.0,
+      "median_cpw": 7.58
+    }
+  ],
+  "size_curve": [
+    {
+      "band": "<5 kW",
+      "projects": 41131,
+      "median_cpw": 4.64,
+      "avg_cpw": 5.09,
+      "median_cost": 17638.0
+    },
+    {
+      "band": "5\u201310 kW",
+      "projects": 92408,
+      "median_cpw": 4.24,
+      "avg_cpw": 4.5,
+      "median_cost": 30392.0
+    },
+    {
+      "band": "10\u201325 kW",
+      "projects": 44570,
+      "median_cpw": 3.68,
+      "avg_cpw": 3.93,
+      "median_cost": 48506.0
+    },
+    {
+      "band": "25\u2013100 kW",
+      "projects": 4528,
+      "median_cpw": 3.54,
+      "avg_cpw": 4.03,
+      "median_cost": 158926.0
+    },
+    {
+      "band": "100\u2013500 kW",
+      "projects": 1532,
+      "median_cpw": 2.82,
+      "avg_cpw": 2.97,
+      "median_cost": 571376.0
+    },
+    {
+      "band": "500\u20132,000 kW",
+      "projects": 345,
+      "median_cpw": 2.17,
+      "avg_cpw": 2.27,
+      "median_cost": 1800162.0
+    },
+    {
+      "band": "2,000+ kW",
+      "projects": 891,
+      "median_cpw": 1.44,
+      "avg_cpw": 1.54,
+      "median_cost": 6497582.0
+    }
+  ],
+  "top_counties": [
+    {
+      "county": "Queens",
+      "projects": 25371,
+      "median_cost": 25133.0,
+      "avg_cost": 37423.0,
+      "median_cpw": 4.3,
+      "total_mw": 228.0
+    },
+    {
+      "county": "Suffolk",
+      "projects": 21311,
+      "median_cost": 37090.0,
+      "avg_cost": 47072.0,
+      "median_cpw": 4.8,
+      "total_mw": 239.8
+    },
+    {
+      "county": "Westchester",
+      "projects": 14746,
+      "median_cost": 30490.0,
+      "avg_cost": 57986.0,
+      "median_cpw": 3.77,
+      "total_mw": 264.6
+    },
+    {
+      "county": "Richmond",
+      "projects": 14517,
+      "median_cost": 28620.0,
+      "avg_cost": 41121.0,
+      "median_cpw": 4.31,
+      "total_mw": 162.8
+    },
+    {
+      "county": "Nassau",
+      "projects": 13248,
+      "median_cost": 33488.0,
+      "avg_cost": 39177.0,
+      "median_cpw": 4.34,
+      "total_mw": 122.4
+    },
+    {
+      "county": "Kings",
+      "projects": 12657,
+      "median_cost": 30071.0,
+      "avg_cost": 46589.0,
+      "median_cpw": 5.0,
+      "total_mw": 126.7
+    },
+    {
+      "county": "Orange",
+      "projects": 11190,
+      "median_cost": 33099.0,
+      "avg_cost": 81908.0,
+      "median_cpw": 3.93,
+      "total_mw": 396.1
+    },
+    {
+      "county": "Dutchess",
+      "projects": 7386,
+      "median_cost": 35990.0,
+      "avg_cost": 60146.0,
+      "median_cpw": 3.95,
+      "total_mw": 157.3
+    },
+    {
+      "county": "Bronx",
+      "projects": 6330,
+      "median_cost": 28379.0,
+      "avg_cost": 59269.0,
+      "median_cpw": 4.61,
+      "total_mw": 91.0
+    },
+    {
+      "county": "Ulster",
+      "projects": 5919,
+      "median_cost": 34572.0,
+      "avg_cost": 68950.0,
+      "median_cpw": 3.89,
+      "total_mw": 159.9
+    },
+    {
+      "county": "Rockland",
+      "projects": 5794,
+      "median_cost": 30463.0,
+      "avg_cost": 41433.0,
+      "median_cpw": 3.75,
+      "total_mw": 69.7
+    },
+    {
+      "county": "Albany",
+      "projects": 4717,
+      "median_cost": 31800.0,
+      "avg_cost": 89462.0,
+      "median_cpw": 4.25,
+      "total_mw": 168.2
+    },
+    {
+      "county": "Erie",
+      "projects": 4169,
+      "median_cost": 28048.0,
+      "avg_cost": 106345.0,
+      "median_cpw": 3.47,
+      "total_mw": 220.1
+    },
+    {
+      "county": "Saratoga",
+      "projects": 3435,
+      "median_cost": 34944.0,
+      "avg_cost": 108297.0,
+      "median_cpw": 4.05,
+      "total_mw": 176.9
+    },
+    {
+      "county": "Rensselaer",
+      "projects": 2798,
+      "median_cost": 34504.0,
+      "avg_cost": 109834.0,
+      "median_cpw": 4.26,
+      "total_mw": 154.2
+    }
+  ],
+  "utilities": [
+    {
+      "utility": "Consolidated Edison",
+      "projects": 73089,
+      "median_cost": 27942.0,
+      "median_cpw": 4.33,
+      "total_mw": 876.4
+    },
+    {
+      "utility": "Long Island Power Authority",
+      "projects": 34783,
+      "median_cost": 35601.0,
+      "median_cpw": 4.58,
+      "total_mw": 365.3
+    },
+    {
+      "utility": "National Grid",
+      "projects": 28269,
+      "median_cost": 32927.0,
+      "median_cpw": 3.82,
+      "total_mw": 2904.5
+    },
+    {
+      "utility": "Central Hudson Gas And Electric",
+      "projects": 18128,
+      "median_cost": 34891.0,
+      "median_cpw": 3.94,
+      "total_mw": 483.6
+    },
+    {
+      "utility": "Nys Electric And Gas",
+      "projects": 14042,
+      "median_cost": 34359.0,
+      "median_cpw": 3.65,
+      "total_mw": 1279.2
+    },
+    {
+      "utility": "Orange And Rockland Utilities",
+      "projects": 13526,
+      "median_cost": 31707.0,
+      "median_cpw": 3.85,
+      "total_mw": 349.2
+    },
+    {
+      "utility": "Rochester Gas And Electric",
+      "projects": 3568,
+      "median_cost": 30750.0,
+      "median_cpw": 3.35,
+      "total_mw": 312.7
+    }
+  ],
+  "correlations": {
+    "labels": [
+      "Total Nameplate kW DC",
+      "Expected kWh Annual Production",
+      "Total PV Module Quantity",
+      "Total NYSERDA Incentive",
+      "Cost Per W",
+      "Total Inverter Quantity",
+      "Days To Complete",
+      "Application Year"
+    ],
+    "values": [
+      0.782,
+      0.774,
+      0.751,
+      0.529,
+      0.291,
+      0.256,
+      0.114,
+      -0.038
+    ],
+    "raw_cols": [
+      "total_nameplate_kw_dc",
+      "expected_kwh_annual_production",
+      "total_pv_module_quantity",
+      "total_nyserda_incentive",
+      "cost_per_w",
+      "total_inverter_quantity",
+      "days_to_complete",
+      "application_year"
+    ]
+  },
+  "top_equipment": {
+    "contractors": [
+      {
+        "name": "Sunrun Inc.",
+        "raw": "SUNRUN INC.",
+        "count": 23923
+      },
+      {
+        "name": "Tesla Energy Operations Inc.",
+        "raw": "TESLA ENERGY OPERATIONS INC.",
+        "count": 17297
+      },
+      {
+        "name": "Sunpower Capital Llc",
+        "raw": "SUNPOWER CAPITAL LLC",
+        "count": 10896
+      },
+      {
+        "name": "Igs Solar, Llc",
+        "raw": "IGS SOLAR, LLC",
+        "count": 6690
+      },
+      {
+        "name": "Plugpv, Llc",
+        "raw": "PLUGPV, LLC",
+        "count": 5554
+      },
+      {
+        "name": "Empire Solar Solutions, Llc",
+        "raw": "EMPIRE SOLAR SOLUTIONS, LLC",
+        "count": 4390
+      },
+      {
+        "name": "Venture Home Solar Llc",
+        "raw": "VENTURE HOME SOLAR LLC",
+        "count": 4243
+      },
+      {
+        "name": "Nrg Residential Solar Solutions",
+        "raw": "NRG RESIDENTIAL SOLAR SOLUTIONS",
+        "count": 4216
+      },
+      {
+        "name": "Vivint Solar",
+        "raw": "VIVINT SOLAR",
+        "count": 4162
+      },
+      {
+        "name": "Sunation Solar Systems, Inc.",
+        "raw": "SUNATION SOLAR SYSTEMS, INC.",
+        "count": 4077
+      }
+    ],
+    "inverters": [
+      {
+        "name": "Enphase Energy",
+        "raw": "ENPHASE ENERGY",
+        "count": 66562
+      },
+      {
+        "name": "Solaredge Technologies",
+        "raw": "SOLAREDGE TECHNOLOGIES",
+        "count": 50561
+      },
+      {
+        "name": "Sunpower",
+        "raw": "SUNPOWER",
+        "count": 16490
+      },
+      {
+        "name": "Sma",
+        "raw": "SMA",
+        "count": 15597
+      },
+      {
+        "name": "Abb",
+        "raw": "ABB",
+        "count": 10437
+      },
+      {
+        "name": "Fronius",
+        "raw": "FRONIUS",
+        "count": 4685
+      },
+      {
+        "name": "Power-One",
+        "raw": "POWER-ONE",
+        "count": 4592
+      },
+      {
+        "name": "Delta Electronics",
+        "raw": "DELTA ELECTRONICS",
+        "count": 3388
+      },
+      {
+        "name": "Tesla",
+        "raw": "TESLA",
+        "count": 2234
+      },
+      {
+        "name": "Altenergy Power System",
+        "raw": "ALTENERGY POWER SYSTEM",
+        "count": 1709
+      }
+    ],
+    "modules": [
+      {
+        "name": "Hanwha Q Cells",
+        "raw": "HANWHA Q CELLS",
+        "count": 39966
+      },
+      {
+        "name": "Sunpower",
+        "raw": "SUNPOWER",
+        "count": 25424
+      },
+      {
+        "name": "Lg Electronics",
+        "raw": "LG ELECTRONICS",
+        "count": 22079
+      },
+      {
+        "name": "Trina Solar",
+        "raw": "TRINA SOLAR",
+        "count": 17249
+      },
+      {
+        "name": "Rec",
+        "raw": "REC",
+        "count": 15006
+      },
+      {
+        "name": "Canadian Solar",
+        "raw": "CANADIAN SOLAR",
+        "count": 9157
+      },
+      {
+        "name": "Jinko Solar",
+        "raw": "JINKO SOLAR",
+        "count": 4307
+      },
+      {
+        "name": "Silfab",
+        "raw": "SILFAB",
+        "count": 4177
+      },
+      {
+        "name": "Solarworld",
+        "raw": "SOLARWORLD",
+        "count": 4158
+      },
+      {
+        "name": "Ja Solar",
+        "raw": "JA SOLAR",
+        "count": 4114
+      }
+    ]
+  },
+  "model_metrics": [
+    {
+      "model": "Random Forest",
+      "test_r2": 0.927,
+      "test_mae": 11842.29,
+      "test_rmse": 126747.62,
+      "test_med_pct": 8.68,
+      "train_seconds": 15.3,
+      "cv_r2": 0.9272,
+      "cv_mae": 13565.32,
+      "cv_med_pct": 9.07,
+      "time_r2": 0.8927,
+      "time_mae": 34799.28,
+      "time_med_pct": 16.56,
+      "chosen": true
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "log_kw",
+      "label": "Log kW",
+      "importance_pct": 82.87
+    },
+    {
+      "feature": "contractor",
+      "label": "Contractor",
+      "importance_pct": 4.85
+    },
+    {
+      "feature": "application_year",
+      "label": "Application Year",
+      "importance_pct": 4.11
+    },
+    {
+      "feature": "total_pv_module_quantity",
+      "label": "Total PV Module Quantity",
+      "importance_pct": 2.2
+    },
+    {
+      "feature": "county",
+      "label": "County",
+      "importance_pct": 1.36
+    },
+    {
+      "feature": "purchase_type",
+      "label": "Purchase Type",
+      "importance_pct": 1.32
+    },
+    {
+      "feature": "primary_pv_module_manufacturer",
+      "label": "Primary PV Module Manufacturer",
+      "importance_pct": 1.13
+    },
+    {
+      "feature": "electric_utility",
+      "label": "Electric Utility",
+      "importance_pct": 1.11
+    },
+    {
+      "feature": "primary_inverter_manufacturer",
+      "label": "Primary Inverter Manufacturer",
+      "importance_pct": 0.5
+    },
+    {
+      "feature": "total_inverter_quantity",
+      "label": "Total Inverter Quantity",
+      "importance_pct": 0.5
+    },
+    {
+      "feature": "sector",
+      "label": "Sector",
+      "importance_pct": 0.05
+    },
+    {
+      "feature": "community_distributed_generation",
+      "label": "Community Distributed Generation",
+      "importance_pct": 0.01
+    },
+    {
+      "feature": "program_type",
+      "label": "Program Type",
+      "importance_pct": 0.0
+    }
+  ]
+}
